@@ -1,0 +1,181 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.FeeVoucherModel
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Voucher Details</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Fee Voucher</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Voucher Details</a></li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <a asp-action="PrintVoucher" target="_blank" asp-route-id="@Model.iVoucherId" title="Print Voucher" class="btn btn-primary btn-sm">
+                        Print <span class="btn-icon-right"><i class="fa fa-print"></i></span>
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.iVoucherId" title="Edit Voucher" class="btn btn-primary btn-sm">
+                        Edit <span class="btn-icon-right"><i class="fa fa-pencil-alt"></i></span>
+                    </a>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6">
+               
+                        <a asp-action="Index" class="btn btn-rounded btn-primary btn-sm float-right">
+                            <span class="btn-icon-left text-primary">
+                                <i class="fa fa-arrow-rotate-back color-info"></i>
+                            </span>Back to list
+                        </a>
+
+                </div>
+            </div> <hr />
+            <div class="card-body">
+                <div>
+                    <div class="row">
+                        <div class="col-xl-12 col-xxl-12 col-sm-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <form asp-action="create" method="post">
+                                        <div id="feeform">
+                                            <div class="row">
+                                                <div class="col-lg-2 col-md-2 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">GR Number</label>
+                                                        <input type="text" asp-for="GRNo" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Student Name</label>
+                                                        <input type="text" asp-for="StudentName" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-4 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Father's Name</label>
+                                                        <input type="text" asp-for="FatherName" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-2 col-md-2 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Class Level</label>
+                                                        <input type="text" asp-for="ClassLevel" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Admission Fee</label>
+                                                        <input type="number" asp-for="AdmissionFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Admission Test/Form Charges</label>
+                                                        <input type="number" asp-for="AdmissionTestFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Examination Fee</label>
+                                                        <input type="number" asp-for="ExamFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Annual Fee</label>
+                                                        <input type="number" asp-for="AnnualFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Monthly Fee</label>
+                                                        <input type="number" asp-for="MonthlyFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Arrears Fee</label>
+                                                        <input type="number" asp-for="ArrearsFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Penalty/Fine Charges</label>
+                                                        <input type="number" asp-for="PenaltyFee" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Book & Stationary Charges</label>
+                                                        <input type="number" asp-for="BookStationary" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Other Charges</label>
+                                                        <input type="number" asp-for="OtherCharges" class="form-control form-control-sm fee" disabled />
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Late Fee</label>
+                                                        <input type="number" asp-for="LateFee" disabled class="form-control form-control-sm">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Total Fee</label>
+                                                        <input type="number" asp-for="TotalFee" disabled class="form-control form-control-sm totalFee">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Fees Type</label>
+                                                        <input type="text" asp-for="FeeTypeName" class="form-control form-control-sm" disabled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">Fee Voucher Month</label>
+                                                    <input type="month" asp-for="FeeMonth" class="form-control form-control-sm" disabled />
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-4 col-sm-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">Voucher Last Date</label>
+                                                    <input type="date" asp-for="DueDate" class="form-control form-control-sm" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

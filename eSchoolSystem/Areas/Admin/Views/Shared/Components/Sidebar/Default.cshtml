@@ -1,0 +1,50 @@
+﻿@model List<eSchoolSystem.Areas.Admin.Models.AppMenuModel>
+<div class="dlabnav">
+    <div class="dlabnav-scroll">
+        <ul class="metismenu" id="menu">
+            @foreach (var parent in Model.Where(x => x.ParentId == null).OrderBy(x => x.DisplayOrder))
+            {
+                var children = Model
+                 .Where(x => x.ParentId == parent.Id)
+                 .OrderBy(x => x.DisplayOrder)
+                 .ToList();
+
+                if (children.Any())
+                {
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="@parent.Icon"></i>
+                            <span class="nav-text">@parent.Name</span>
+                        </a>
+                        <ul aria-expanded="false" class="small">
+                            @foreach (var child in children)
+                            {
+                                <li>
+                                    <a asp-area="@child.Area"
+                                       asp-controller="@child.Controller"
+                                       asp-action="@child.Action">
+                                        @child.Name
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <a class="ai-icon"
+                           asp-area="@parent.Area"
+                           asp-controller="@parent.Controller"
+                           asp-action="@parent.Action">
+                            <i class="@parent.Icon"></i>
+                            <span class="nav-text">@parent.Name</span>
+                        </a>
+                    </li>
+                }
+            }
+
+        </ul>
+    </div>
+</div>
+

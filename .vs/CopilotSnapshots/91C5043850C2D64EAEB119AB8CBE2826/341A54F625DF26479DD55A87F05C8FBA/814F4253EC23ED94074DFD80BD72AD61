@@ -1,0 +1,24 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace eSchoolSystem.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize(AuthenticationSchemes = "MyCookieAuth")]
+    public class DashboardController : BaseController
+    {
+        public DashboardController()
+        {
+        }
+        public IActionResult Index()
+        {
+           
+            //@User.Identity.Name
+            var userName = LoggedInUserName;
+            var userId = LoggedInUserId;
+            ViewBag.UserName = userName;
+            ViewBag.UserId = userId;
+            return View();
+        }
+    }
+}

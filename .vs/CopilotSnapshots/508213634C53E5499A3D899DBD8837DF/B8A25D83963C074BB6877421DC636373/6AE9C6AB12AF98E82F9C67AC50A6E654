@@ -1,0 +1,86 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.PostVoucherModel
+<form asp-action="Create" asp-route-id="@Model.tVoucherId" method="post">
+<div class="modal-header bg-primary">
+    <h3>@Model.StudentName</h3>
+    <button type="button" class="close" data-dismiss="modal">
+        X
+    </button>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-xl-12 col-xxl-12 col-lg-12">
+            
+                <table class="table table-sm table-bordered">
+                    <tr>
+                        <td>Total Fees</td>
+                        <td class="text-right"><strong class="text-muted ">@Model.TotalFee</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Grand total After due date</td>
+                        <td class="text-right"><strong class="text-muted">@Model.GrandTotal</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Voucher Due Date</td>
+                        <td><input asp-for="DueDate" required class="form-control form-control-sm text-right" disabled /></td>
+                    </tr>
+                    <tr>
+                        <td>Payment Date</td>
+                        <td><input asp-for="PaymentDate" type="date" required class="form-control form-control-sm text-right" placeholder="Select Date" /></td>
+                    </tr>
+                    <tr>
+                        <td>Total Amount</td>
+                        <td>
+                            <input type="number" asp-for="PaymentReceived" value="@Model.TotalFee" class="form-control form-control-sm text-right text-muted" required placeholder="Enter Amount" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Arrears</td>
+                        <td>
+                            <input type="number" asp-for="Arrears" value="0" class="form-control form-control-sm text-right" required placeholder="Enter Amount" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Remarks</td>
+                        <td>
+                            <textarea asp-for="PaymentRemarks" width="100%" class="form-control form-control-sm" placeholder="Enter Remarks / Comments...">
+                        </textarea>
+                        </td>
+                    </tr>
+
+                </table>
+                <div class="card-footer text-center border-0 mt-0">
+                    <input type="submit" class="btn btn-primary btn-rounded px-4" value="Pay" />
+                </div>
+            
+        </div>
+    </div>
+</div>
+</form>
+<script>
+    //$(document).ready(function() {
+    //    // Get the input element by name
+    //    var paymentDate = $('input[name="PaymentDate"]');
+
+    //    // Set the default value to today's date in the format of "dd/MM/yyyy"
+    //    var today = new Date();
+    //    var day = today.getDate().toString().padStart(2, '0');
+    //    var month = (today.getMonth() + 1).toString().padStart(2, '0');
+    //    var year = today.getFullYear().toString();
+    //    var dateFormatted = day + '/' + month + '/' + year;
+    //    paymentDate.val(dateFormatted);
+    //    console.info(dateFormatted);
+    //    // When the user changes the value of the input, reformat the date to "dd/MM/yyyy"
+    //    paymentDate.on('change', function() {
+    //        var value = $(this).val();
+    //        var parts = value.split('/');
+    //        var day = parts[0].padStart(2, '0');
+    //        var month = parts[1].padStart(2, '0');
+    //        var year = parts[2];
+    //        var dateFormatted = day + '/' + month + '/' + year;
+    //        $(this).val(dateFormatted);
+    //        console.info(dateFormatted);
+    //    });
+    //});
+</script>
+
+

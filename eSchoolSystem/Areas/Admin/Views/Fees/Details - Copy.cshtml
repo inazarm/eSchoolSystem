@@ -1,0 +1,104 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.PostVoucherModel
+
+@{
+    ViewData["Title"] = "Post Voucher";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Post Voucher</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Fee Payment</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Post Voucher</a></li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">About Fees</h1>
+            </div>
+            <div class="card-body">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body pb-0">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex px-0 justify-content-between">
+                                    <strong>GR. Number </strong>
+                                    <span class="mb-0">@Model.GRNo</span>
+                                    <strong>Student Name</strong>
+                                    <span class="mb-0">@Model.StudentName</span>
+                                    <strong>Grade</strong>
+                                    <span class="mb-0">@Model.ClassLevel</span>
+                                </li>
+                                <li class="list-group-item d-flex px-0 justify-content-between">
+                                    <strong>Fee for the month of</strong>
+                                    <span class="mb-0">@Model.FeeMonth.ToString("MMMM")</span>
+                                    <strong>Last Date of Payment</strong>
+                                    <span class="mb-0">@Model.DueDate.ToShortDateString()</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer pt-0 pb-0 text-center">
+                            <div class="row">
+                                <div class="col-6 pt-3 pb-3 border-right">
+                                    <h3 class="mb-1 text-primary">@Model.TotalFee</h3>
+                                    <span class="font-weight-bold">Total Fees</span>
+                                </div>
+                                <div class="col-6 pt-3 pb-3">
+                                    <h3 class="mb-1 text-primary">@Model.GrandTotal</h3>
+                                    <span class="font-weight-bold">Total Fees After Due Date</span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form asp-action="create" method="post">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Amount</label>
+                                        <input type="number" asp-for="PaymentReceived" class="form-control form-control-sm fee" placeholder="Enter Amount" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-3 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Payment Date</label>
+                                        <input asp-for="PaymentDate" class="form-control form-control-sm fee" placeholder="Enter Date" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Remarks / Comments</label>
+                                        <textarea class="form-control form-control-sm" asp-for="PaymentRemarks" placeholder="Enter Remarks / Comments..." />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        Post Voucher <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                                    </button>
+                                    <a class="btn btn-dark btn-sm" asp-action="FeeReceivingList">
+                                        Back to list <span class="btn-icon-right"><i class="fa fa-arrow-rotate-back"></i></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

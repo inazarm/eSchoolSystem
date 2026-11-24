@@ -1,0 +1,14 @@
+﻿@model IEnumerable<eSchoolSystem.Data.ClassLevel>
+
+<option value="">---Please Select Class Level---</option>
+@foreach (var item in Model)
+{
+    if (item.ClassId == (int)ViewBag.SelectedValue)
+    {
+        <option value="@item.ClassId" selected>[@item.ClassNo] @item.ClassDesc</option>
+    }
+    else
+    {
+        <option value="@item.ClassId">[@item.ClassNo] @item.ClassDesc</option>
+    }
+}

@@ -1,0 +1,199 @@
+﻿@model IQueryable<eSchoolSystem.Data.Teacher>
+@{
+    ViewData["Title"] = "Teacher";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<style>
+    td, th {
+        overflow: hidden;
+        white-space: nowrap
+    }
+
+    .p-1 {
+        padding: 5px 5px 5px 15px !important;
+    }
+</style>
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <ul class="nav nav-pills mb-3">
+            <li class="nav-item"><a href="#list-view" data-toggle="tab" class="nav-link btn-primary mr-1 show active">List View</a></li>
+            <li class="nav-item"><a href="#grid-view" data-toggle="tab" class="nav-link btn-primary">Grid View</a></li>
+        </ul>
+    </div>
+    <div class="col-lg-12">
+        <div class="row tab-content">
+            <div id="list-view" class="tab-pane fade active show col-lg-12">
+                <div class="card">
+                    <div class="card-header text-white bg-primary">
+                        <span class="text-uppercase font-weight-bold text-white">All Teachers <i class="fa fa-graduation-cap"></i></span>
+                        <a asp-action="Create" class="btn btn-light btn-sm">
+                            <i class="fa fa-plus-square"></i> Add Teacher
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Any())
+                        {
+                            <div class="table table-responsive">
+                                <table id="example3" class="display" style="min-width: 845px">
+                                    <thead>
+                                        <tr>
+                                            <th>Profile</th>
+                                            <th>Name</th>
+                                            <th>Contact No.</th>
+                                            <th>Email</th>
+                                            <th>Subject</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr id="row_@item.iTeacherId">
+                                                <td><img class="rounded-circle" width="35" src="@FileLocation.Retrive_TchrProfileFrmFldr@(string.IsNullOrEmpty(item.ProfilePicture) ? "teacheravatar.png" : item.ProfilePicture)" alt="" asp-append-version="true"></td>
+                                                <td><a href="javascript:void(0);"><strong>@item.FullName</strong></a></td>
+                                                <td>@item.Contact</td>
+                                                <td>@item.Email</td>
+                                                <td>@item.Subject</td>
+                                                <td>
+                                                    @*<a asp-action="Edit" asp-route-id="@item.iTeacherId" class="btn btn-sm btn-primary" title="Edit"><i class="la la-pencil"></i></a>*@
+                                                    @*<a asp-action="Delete" asp-route-id="@item.iTeacherId" class="btn btn-sm btn-danger" title="Delete"><i class="la la-trash-o"></i></a>*@
+                                                    <a class="btn btn-outline-primary btn-sm" title="Edit Record" asp-action="Edit" asp-route-id="@item.iTeacherId">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+                                                    <a onclick="ConfirmDelete(@item.iTeacherId,'@item.FullName')" class="btn btn-outline-danger btn-sm" title="Delete Record">
+                                                        <i class="fa fa-trash"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning alert-alt solid fade show">
+                                <strong>Information </strong> There is no record available.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div id="grid-view" class="tab-pane fade col-lg-12">
+                <div class="row">
+                    @{
+                        if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <div class="card card-profile">
+                                        <div class="card-header justify-content-end pb-0">
+                                            <div class="dropdown">
+                                                <button class="btn btn-link" type="button" data-toggle="dropdown">
+                                                    <span class="dropdown-dots fs--1"></span>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-right border py-0">
+                                                    <div class="py-2">
+                                                        <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.iTeacherId">Edit</a>
+                                                        <!-- <a class="dropdown-item text-danger" href="javascript:void(0);">Delete</a> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body pt-2">
+                                            <div class="text-center">
+                                                <div class="profile-photo">
+                                                    <div class="profile-photo">
+                                                        <img class="img-fluid rounded-circle" width="100" src="~/images/TeacherProfile/@(string.IsNullOrEmpty(item.ProfilePicture) ? "teacheravatar.png" : item.ProfilePicture)" alt="Profile">
+                                                    </div>
+                                                </div>
+                                                <h3 class="mt-4 mb-1">@item.FullName</h3>
+                                                <p class="text-muted">@item.Qualification</p>
+                                                <ul class="list-group mb-3 list-group-flush">
+                                                    <li class="list-group-item px-0 d-flex justify-content-between">
+                                                        <span class="mb-0">Gender :</span><strong>@item.Gender</strong>
+                                                    </li>
+                                                    <li class="list-group-item px-0 d-flex justify-content-between">
+                                                        <span class="mb-0">Phone No. :</span><strong>@item.Contact</strong>
+                                                    </li>
+                                                    <li class="list-group-item px-0 d-flex justify-content-between">
+                                                        <span class="mb-0">Email:</span><strong>@item.Email</strong>
+                                                    </li>
+                                                    <li class="list-group-item px-0 d-flex justify-content-between">
+                                                        <span class="mb-0">Joining Date:</span><strong>@item.JoiningDate.ToShortDateString()</strong>
+                                                    </li>
+                                                </ul>
+                                                <a class="btn btn-outline-primary btn-rounded mt-3 px-4" href="professor-profile.html">Read More</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            @*<tr>
+                                    <td colspan="8" class="aler alert-danger text-white">There is no record available!</td>
+                                </tr>*@
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="myModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Confirm Delete</h3>
+                </div>
+                <div class="modal-body">
+                    <h5>Are you sure you want to delete record of  <strong><span id="tName"></span>?</strong></h5>
+                    <div style="text-align:center;display:none" id="loaderDiv">
+                        <img src="~/images/spinner loading.gif" style="height:100;width:100" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-default" data-dismiss="modal">Cancel</a>
+                    <a href="#" class="btn btn-success" onclick="DeleteRecord()">Confirm</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <input type="hidden" id="iTeacherId" />
+</div>
+<script>
+
+    function ConfirmDelete(tid, tName) {
+        debugger
+        $("#iTeacherId").val(tid);
+        $("#myModal").modal('show');
+        $("#myModal #tName").html(tName);
+    }
+
+    var DeleteRecord = function () {
+        $("#loaderDiv").show();
+        var tId = $("#iTeacherId").val();
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("DeleteConfirmed","Teacher")",
+            data: { id: tId },
+            success: function (result) {
+                $("#loaderDiv").hide();
+                $("#myModal").modal("hide");
+                $("#row_" + tId).remove();
+
+            }
+
+        })
+
+    }
+</script>

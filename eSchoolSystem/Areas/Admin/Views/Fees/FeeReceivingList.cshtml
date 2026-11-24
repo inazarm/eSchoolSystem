@@ -1,0 +1,143 @@
+﻿@model IEnumerable<eSchoolSystem.Data.FeeVoucher>
+@{
+    ViewData["Title"] = "Fee Receiving List";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Fee Collection</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Fee Payment</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Fee Collection</a></li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">list Of All Unpaid Vouchers</h4>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    int sno = 1;
+                    <div class="table table-responsive table-sm">
+                        <table id="example3" class="display table-sm" style="min-width: 845px">
+                            <thead>
+                                <tr>
+                                    <th>SNo</th>
+                                    <th>GR Number</th>
+                                    <th>Student Name</th>
+                                    <th>Total Fee </th>
+                                    <th>Due Date</th>
+                                    <th>After Due Date</th>
+                                    <th>Status </th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="strong">@sno</td>
+                                        <td>@item.GRNo</td>
+                                        <td>@item.StudentName</td>
+                                        <td>@item.Total</td>
+                                        <td>@item.DueDate.ToShortDateString()</td>
+                                        <td>@(item.Total + item.LateFee)</td>
+                                        <td>
+                                            @if (item.IsPaid == true)
+                                            {
+                                                <span class="badge badge-success">Paid</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-warning">Unpaid</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-action="Details" asp-route-id="@item.VoucherId" class="btn btn-sm btn-outline-dark btn-sm" title="Pay Voucher">Post<span class="btn-icon-right"><i class="fa fa-pen-square"></i></span></a>
+                                            @*<a asp-action="PrintVoucher" asp-route-id="@item.iVoucherId" target="_blank" class="btn btn-sm btn-outline-success" title="Print Voucher"><i class="la la-print"></i></a>*@
+                                        </td>
+                                    </tr>
+                                    sno++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning alert-alt solid fade show">
+                        <strong>Information </strong> There is no record available.
+                    </div>
+                }
+
+                <div class="bootstrap-modal">
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Modal centered</button>
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModalCenter">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Modal title</h5>
+                                    <button type="button" class="close" data-dismiss="modal">
+                                        <span>&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--**********************************
+    Content body end
+***********************************-->
+@section scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#tStudentId").change(function () {
+                //debugger
+                //var selectedId = $(this).attr("id");
+                var stdId = $(this).val();
+                var stdName = $("#StudentName").val($(this).find("option:selected").text());
+                //alert(stdName);
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GetMonthlyFee")",
+                    data: { sId: stdId },
+                    success: function (fees) {
+                        //$("#students").hide();
+                        $("#MonthlyFee").val(fees.monthlyFee);
+                        $('#TotalFee').val(fees.monthlyFee);
+                        console.info(fees);
+                    }
+                });
+            });
+
+        });
+
+    </script>
+
+}

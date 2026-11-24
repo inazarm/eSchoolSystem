@@ -1,0 +1,63 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.ExamListViewModel>
+@{
+    ViewData["Title"] = "Exam List";
+}
+<div class="card">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <span class=" text-uppercase font-weight-bold text-white">Exam List</span>
+        <a asp-action="Create" class="btn btn-light btn-sm"><i class="fa fa-plus"></i> New Exam</a>
+    </div>
+
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <table class="table table-bordered table-striped table-sm" id="example2">
+            <thead>
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th style="width:160px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ExamName</td>
+                        <td>@item.Description</td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="EditExam" asp-route-id="@item.ExamId" class="btn btn-warning btn-sm"><i class="fa fa-edit"></i></a>
+
+                            <form asp-action="DeleteExam" asp-route-id="@item.ExamId" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure?');">
+                                        <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-xl-12 col-xxl-12 col-sm-12">
+        <div class="row">
+            <div class="col-xl-4 col-xxl-4 col-sm-4">
+                <div class="widget-stat card">
+                    <div class="card-body">
+                        @await Component.InvokeAsync("TotalStdNo")
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-xxl-4 col-sm-4">
+                <div class="widget-stat card">
+                    <div class="card-body">
+                        <h4 class="card-title">New Students</h4>
+                        <h3>50</h3>
+                        <div class="progress mb-2">
+                            <div class="progress-bar progress-animated bg-warning" style="width: 50%"></div>
+                        </div>
+                        <small>New Register Students</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-xxl-4 col-sm-4">
+                <div class="widget-stat card">
+                    <div class="card-body">
+                        <h4 class="card-title">Fees Collection</h4>
+                        <h3>Rs. 25160</h3>
+                        <div class="progress mb-2">
+                            <div class="progress-bar progress-animated bg-success" style="width: 30%"></div>
+                        </div>
+                        <small>Last Month Fees Collection</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

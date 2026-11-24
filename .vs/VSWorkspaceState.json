@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\eSchoolSystem",
+    "\\eSchoolSystem\\Areas",
+    "\\eSchoolSystem\\Areas\\Admin",
+    "\\eSchoolSystem\\Areas\\Admin\\Controllers",
+    "\\eSchoolSystem\\Areas\\Admin\\Models",
+    "\\eSchoolSystem\\Areas\\Admin\\Views",
+    "\\eSchoolSystem\\Areas\\Admin\\Views\\Fees",
+    "\\eSchoolSystem\\Areas\\Admin\\Views\\PostVoucher"
+  ],
+  "SelectedNode": "\\eSchoolSystem\\Areas\\Admin\\Views\\Fees\\Index.cshtml",
+  "PreviewInSolutionExplorer": false
+}

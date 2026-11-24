@@ -1,0 +1,85 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.RoleModel>
+
+@{
+    ViewData["Title"] = "Roles";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <span class="font-weight-bold text-uppercase">
+            Roles <i class="fa fa-user-shield"></i>
+        </span>
+
+        <a asp-controller="Permission" asp-action="Index" class="btn btn-light btn-sm float-right mr-2">
+            <i class="fa fa-key"></i> Role Permissions
+        </a>
+        <a asp-action="Create" class="btn btn-light btn-sm float-right mr-2">
+            <i class="fa fa-plus"></i> Add Role
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th>#</th>
+                            <th>Role Name</th>
+                            <th>Description</th>
+                            <th>Active</th>
+                            <th width="120">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            int i = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@i</td>
+                                <td>@item.RoleName</td>
+                                <td>@item.RoleDescription</td>
+                                <td>
+                                    @(item.IsActive ? "Yes" : "No")
+                                </td>
+
+                                <td>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+
+                                    |
+
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Are you sure?')">
+                                        <button type="submit" class="btn btn-link p-0">
+                                            <i class="fa fa-trash text-danger"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            i++;
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                No roles found.
+            </div>
+        }
+
+    </div>
+</div>

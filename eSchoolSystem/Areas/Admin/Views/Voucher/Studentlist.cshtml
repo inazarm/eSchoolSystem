@@ -1,0 +1,132 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.AdmissionModel>
+@{
+    ViewData["Title"] = "Studentlist";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Student List For Fee Voucher</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index">Fee Voucher</a></li>
+            <li class="breadcrumb-item active"><a href="javascript:void(0);">Student List for voucher</a></li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12 col-xxl-12 col-sm-12">
+        <div class="card">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <p class="p-1 bg-primary text-uppercase text-white"><strong> Student List for voucher <i class="la la-arrow-down"></i></strong></p>
+                </div>
+            </div>
+            <div class="card-body">
+                <form action="Studentlist" method="post">
+                    <div class="row form-group">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-rounded btn-primary">
+                                    <span class="btn-icon-left text-primary">
+                                        <i class="fa fa-file-circle-plus color-info"></i>
+                                    </span><strong>Create Fee Voucher</strong>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <a asp-action="Index" class="btn btn-rounded btn-primary float-right">
+                                    <span class="btn-icon-left text-primary">
+                                        <i class="fa fa-arrow-rotate-back color-info"></i>
+                                    </span>Back to list
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.Any())
+                    {
+                        <div class="table table-responsive">
+                            <table id="example3" class="display" style="min-width: 845px">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input" id="checkAll">
+                                                <label class="custom-control-label" for="checkAll"></label>
+                                            </div>
+                                        </th>
+                                        <th scope="col">G.R Number</th>
+                                        <th scope="col">Student Name</th>
+                                        <th scope="col">Grade</th>
+                                        <th scope="col">Section</th>
+                                        <th scope="col">Admission Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" name="tStudentId" id="@item.tStudentId" value="@item.tStudentId">
+                                                    <label class="custom-control-label" for="@item.tStudentId"></label>
+                                                </div>
+                                            </td>
+                                            <td>@item.GR_Number</td>
+                                            <td>@item.StudentName</td>
+                                            <td>@item.ClsLevel</td>
+                                            <td>@item.Section</td>
+                                            <td>@item.Adm_Date.ToShortDateString()</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning alert-alt solid fade show">
+                            <strong>Information </strong> There is no record available.
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //$("#btn_crtVchr").click(function () {
+            //    var checkedIds = [];
+            //    $("#checkbox2:checked").each(function () {
+            //        checkedIds.push($(this).val());
+            //    });
+            //    if (checkedIds.length === 0) {
+            //        alert("Please Select Student(s)");
+            //    } else {
+            //        alert(checkedIds);
+            //        $.ajax({
+            //            type: "GET",
+            //            url: "@Url.Action("Create","Voucher")",
+            //            data: {
+            //                studentIds: checkedIds
+            //            },
+            //            success: function (response) {
+            //                // update the status of the items in the table
+            //                //for (var i = 0; i < checkedIds.length; i++) {
+            //                //    $("#row-" + checkedIds[i]).find(".status-column").text("True");
+            //                //}
+            //            }
+            //        });
+            //    }
+            //});
+        })
+    </script>
+}
+

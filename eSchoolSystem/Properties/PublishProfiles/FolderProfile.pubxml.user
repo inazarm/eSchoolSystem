@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\eSchoolBuild</_PublishTargetUrl>
+    <History>True|2023-02-19T10:54:17.5146023Z;True|2023-01-22T20:56:52.4999273+05:00;True|2023-01-07T23:01:52.9905050+05:00;True|2022-12-18T19:34:45.9597459+05:00;True|2022-12-17T20:55:06.3041601+05:00;True|2022-12-17T19:56:46.3179123+05:00;True|2022-12-17T19:13:55.9826095+05:00;True|2022-12-17T18:33:03.9242380+05:00;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

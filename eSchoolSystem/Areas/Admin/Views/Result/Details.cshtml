@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Result Details";
+}
+<link rel="stylesheet" href="~/css/result-module.css" asp-append-version="true" />
+
+<div class="sms-page-shell">
+    <div class="sms-card">
+        <div class="sms-card-header d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h5 class="sms-card-title"><i class="fa fa-file-alt"></i> @ViewBag.StudentName - Result Details</h5>
+                <div class="sms-card-subtitle">Subject-wise marks and grades</div>
+            </div>
+            <a asp-action="Index" class="btn btn-light btn-sm sms-action-btn mt-2 mt-md-0">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover sms-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th class="text-center">Marks</th>
+                            <th class="text-center">Total</th>
+                            <th class="text-center">%</th>
+                            <th class="text-center">Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.Subject</strong></td>
+                                <td class="text-center">@item.MarksObtained</td>
+                                <td class="text-center">@item.TotalMarks</td>
+                                <td class="text-center">@item.Percentage</td>
+                                <td class="text-center"><span class="badge bg-primary rounded-pill px-3 py-2">@item.Grade</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

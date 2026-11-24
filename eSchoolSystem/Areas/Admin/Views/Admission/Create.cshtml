@@ -1,0 +1,130 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.AdmissionModel
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header text-white bg-primary">
+        <span class="text-uppercase font-weight-bold text-white">New Student's Enrollment<i class="fa fa-graduation-cap"></i></span>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            Back <span class="btn-icon-right"><i class="fa fa-arrow-rotate-back"></i></span>
+        </a>
+    </div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="form-group">
+                        <label class="form-label">Select Student Name</label>
+                        <select asp-for="tStudentId" class="form-control form-control-sm" required>
+                            <option value="">---Please Select Student---</option>
+                            @foreach (var std in ViewBag.student)
+                            {
+                                <option value="@std.StudentId">@std.FullName</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="form-group">
+                        <label class="form-label">Select Class Level</label>
+                        <select class="form-control form-control-sm" asp-for="tClassId" required>
+                            @await Component.InvokeAsync("ClassLevelList")
+                        </select>
+                        <span asp-validation-for="tClassId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="form-group">
+                        <label>Select Class Section</label>
+                        <select class="form-control form-control-sm" asp-for="tSectionId" required>
+                            @await Component.InvokeAsync("ClassSectionList")
+                        </select>
+                        <span asp-validation-for="tSectionId" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="form-group">
+                        <label>Receipt Number</label>
+                        <input type="text" asp-for="Adm_Rcpt_No" class="form-control form-control-sm" placeholder="Enter Admission Receipt Number...">
+                        <span asp-validation-for="Adm_Rcpt_No" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="form-group">
+                        <label>G.R Numberr</label>
+                        <input asp-for="GR_Number" class="form-control form-control-sm" placeholder="Enter G.R Number..." />
+                        <span asp-validation-for="GR_Number" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="form-group">
+                        <label>Monthly Fee</label>
+                        <input asp-for="MonthlyFee" class="form-control form-control-sm" placeholder="Enter Monthly Fees..." />
+                        <span asp-validation-for="MonthlyFee" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <div class="form-group">
+                        <label>Admission Date</label>
+                        <input type="date" asp-for="Adm_Date" class="form-control form-control-sm" placeholder="Select Admission Date..." />
+                        <span asp-validation-for="Adm_Date" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="form-group">
+                        <label>Remarks / Comments</label>
+                        <textarea asp-for="Adm_Remarks" class="form-control form-control-sm" rows="2"></textarea>
+                        <span asp-validation-for="Adm_Remarks" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label>-</label>
+                            <div class="form-check">
+                                <input asp-for="isApproved" class="form-check-input" type="checkbox">
+                                <label class="form-check-label">
+                                    Principal Approval?
+                                </label>
+                                <span asp-validation-for="isApproved" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        Register <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        // Add the following code if you want the name of the file appear on select
+        $(".custom-file-input").on("change", function () {
+            var fileName = $(this).val().split("\\").pop();
+            $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+

@@ -1,0 +1,61 @@
+@model eSchoolSystem.Areas.Admin.Models.BulkResultViewModel
+
+@if (Model?.Students != null && Model.Students.Any() && Model?.Subjects != null && Model.Subjects.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover sms-table text-center">
+            <thead>
+                <tr>
+                    <th style="width:60px;">#</th>
+                    <th class="text-left" style="min-width:230px;">Student Name</th>
+                    @foreach (var subject in Model.Subjects)
+                    {
+                        <th>@subject.CourseName<br /><small class="text-muted">/100</small></th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Students.Count; i++)
+                {
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td class="text-left">
+                            <strong>@Model.Students[i].StudentName</strong>
+                            <input type="hidden" name="Students[@i].StudentId" value="@Model.Students[i].StudentId" />
+                        </td>
+
+                        @for (int j = 0; j < Model.Subjects.Count; j++)
+                        {
+                            var existingMark = Model.Students[i].Marks != null && Model.Students[i].Marks.Count > j
+                                ? Model.Students[i].Marks[j].MarksObtained
+                                : null;
+                            <td>
+                                <input type="number"
+                                       class="form-control form-control-sm text-center bulk-marks-input"
+                                       name="Students[@i].Marks[@j].MarksObtained"
+                                       value="@(existingMark.HasValue ? existingMark.Value.ToString("0.##") : "")"
+                                       placeholder="0"
+                                       min="0"
+                                       max="100"
+                                       step="0.01" />
+                                <input type="hidden" name="Students[@i].Marks[@j].CourseId" value="@Model.Subjects[j].CourseId" />
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-right mt-3">
+        <button type="submit" class="btn btn-success sms-action-btn px-4">
+            <i class="fa fa-save"></i> Submit Results
+        </button>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mb-0">
+        <i class="fa fa-exclamation-triangle"></i> No students or subjects found for selected filters.
+    </div>
+}

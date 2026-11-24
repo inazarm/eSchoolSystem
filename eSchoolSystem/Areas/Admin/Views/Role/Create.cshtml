@@ -1,0 +1,69 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.RoleModel
+
+@{
+    ViewData["Title"] = "Create Role";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+
+    <form asp-action="Create" method="post">
+
+        <div class="card-header bg-primary text-white">
+            <span class="font-weight-bold text-uppercase">
+                Create Role
+            </span>
+
+            <a asp-action="Index"
+               class="btn btn-light btn-sm float-right">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group">
+                <label>Role Name</label>
+
+                <input asp-for="RoleName"
+                       class="form-control form-control-sm"
+                       placeholder="Enter role name..." />
+
+                <span asp-validation-for="RoleName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea asp-for="RoleDescription"
+                          class="form-control form-control-sm"
+                          rows="3"
+                          placeholder="Enter role description..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+            <button type="submit"
+                    class="btn btn-primary">
+                Save
+            </button>
+
+            <button type="reset"
+                    class="btn btn-danger">
+                Clear
+            </button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

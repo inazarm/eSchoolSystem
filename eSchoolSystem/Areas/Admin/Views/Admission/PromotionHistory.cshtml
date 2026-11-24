@@ -1,0 +1,58 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.AdmissionModel>
+@{
+    ViewData["Title"] = "Promotion History";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header bg-warning text-white">
+        <h5 class="mb-0 text-white font-weight-bold">
+            <i class="fa fa-history"></i> Student Promotion History
+        </h5>
+        <small>
+            <a asp-action="Index" class="btn btn-outline-light btn-sm float-right">
+                <i class="fa fa-users"></i> Active Students
+            </a>
+        </small>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+           
+            <div class="table table-responsive">
+                <table id="example3" class="display" style="min-width: 845px">
+                    <thead>
+                        <tr>
+                            <th>Reg. No</th>
+                            <th>Student Name</th>
+                            <th>Promoted To (Class)</th>
+                            <th>Section</th>
+                            <th>Promoted On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.RegNo</strong></td>
+                                <td><strong>@item.StudentName</strong></td>
+                                <td>
+                                    <span class="badge badge-warning text-white">
+                                        @item.ClsLevel
+                                    </span>
+                                </td>
+                                <td>@item.Section</td>
+                                <td>@item.Adm_Date.ToShortDateString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <strong>No promotions recorded yet.</strong>
+            </div>
+        }
+    </div>
+</div>

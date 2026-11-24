@@ -1,0 +1,7 @@
+﻿@model IEnumerable<eSchoolSystem.Data.FeeType>
+
+<option value="" selected>---Please Select Fees Type---</option>
+@foreach (var item in Model)
+{
+    <option value="@item.iFeeTypeId">@item.TypeName</option>
+}

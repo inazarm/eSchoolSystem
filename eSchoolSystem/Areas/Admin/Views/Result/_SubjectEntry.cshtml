@@ -1,0 +1,68 @@
+@model eSchoolSystem.Areas.Admin.Models.StudentResultEntryViewModel
+
+@if (Model?.Subjects != null && Model.Subjects.Count > 0)
+{
+    <div class="sms-card mt-3">
+        <div class="sms-card-header py-3">
+            <h6 class="sms-card-title"><i class="fa fa-book"></i> Subject Wise Marks</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover sms-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th class="text-center" style="width:150px;">Total Marks</th>
+                            <th class="text-center" style="width:160px;">Marks Obtained</th>
+                            <th class="text-center" style="width:90px;">Absent</th>
+                            <th class="text-center" style="width:130px;">Percentage</th>
+                            <th class="text-center" style="width:110px;">Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Subjects.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@Model.Subjects[i].CourseName</strong>
+                                    <input type="hidden" asp-for="Subjects[i].CourseId" />
+                                    <input type="hidden" asp-for="Subjects[i].CourseName" />
+                                </td>
+                                <td>
+                                    <input asp-for="Subjects[i].TotalMarks" class="form-control form-control-sm text-center totalMarks" type="number" min="1" step="0.01" />
+                                </td>
+                                <td>
+                                    <input asp-for="Subjects[i].MarksObtained" class="form-control form-control-sm text-center marksInput" type="number" min="0" step="0.01" onkeyup="calculateRow(this)" onchange="calculateRow(this)" />
+                                </td>
+                                <td class="text-center">
+                                    <input asp-for="Subjects[i].IsAbsent" type="checkbox" onchange="handleAbsent(this)" />
+                                </td>
+                                <td>
+                                    <input asp-for="Subjects[i].Percentage" class="form-control form-control-sm text-center percentage" readonly />
+                                </td>
+                                <td>
+                                    <input asp-for="Subjects[i].Grade" class="form-control form-control-sm text-center grade" readonly />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-right mt-3">
+                <button type="submit" class="btn btn-primary sms-action-btn">
+                    <i class="fa fa-save"></i> Save Result
+                </button>
+                <button type="reset" class="btn btn-outline-secondary sms-action-btn">
+                    <i class="fa fa-undo"></i> Clear
+                </button>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-3">
+        <i class="fa fa-exclamation-triangle"></i> No subjects found for selected class.
+    </div>
+}

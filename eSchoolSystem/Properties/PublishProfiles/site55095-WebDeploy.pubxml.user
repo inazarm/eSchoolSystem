@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <EncryptedPassword>AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA+5ZgWDA1vU+hgfDlqkpshAAAAAACAAAAAAAQZgAAAAEAACAAAABj9BE7N6qLA7Y3NpWQdIbI5ETSZxHbsXPBGbxEtaGTzwAAAAAOgAAAAAIAACAAAACK2MigD5JkZIJng4VgN/ImNc/2xKh6JNKe8eJhkVOn9iAAAACtHxwtGQ4KiMi+KncL8DioxXm4fU4c5wIoGRqtNpNMlEAAAADipJC8NZIbPmmMNLg22PsszJuSN5iiQ8Rm2XYFMNwbkORxbfTqXBiV/KQXTcDQHIx1Gix6Lttl3xjq0mEzK9vF</EncryptedPassword>
+    <History>True|2026-06-22T15:26:07.7831397Z||;True|2026-06-21T23:53:17.8616610+05:00||;True|2026-06-20T22:20:50.2755865+05:00||;True|2026-05-19T21:46:22.3660681+05:00||;True|2026-05-18T21:44:33.7231196+05:00||;True|2026-05-18T00:13:29.6367705+05:00||;True|2026-05-17T17:42:16.8289873+05:00||;True|2026-05-17T16:45:38.6810858+05:00||;True|2026-05-17T16:16:33.9626590+05:00||;True|2026-05-17T15:59:06.8191135+05:00||;True|2026-05-17T02:01:57.6276757+05:00||;True|2026-05-10T19:09:03.8671128+05:00||;True|2026-05-10T10:13:17.9147118+05:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

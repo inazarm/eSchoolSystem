@@ -1,0 +1,371 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.FeeVoucherModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+@{
+    Func<decimal?, string> money = (val) =>
+        val.HasValue ? string.Format("PKR {0:N0}", val.Value) : "";
+
+    Func<decimal, string> moneyReq = (val) =>
+        string.Format("PKR {0:N0}", val);
+}
+<style>
+    .compact-table td,
+    .compact-table th {
+        padding: 4px 8px; /* reduce height */
+        font-size: 14px; /* increase text */
+    }
+
+    .compact-table tfoot td {
+        font-size: 15px;
+    }
+
+    .card-body {
+        padding: 10px; /* reduce overall spacing */
+    }
+
+    .border.rounded {
+        padding: 8px !important; /* override large padding */
+    }
+
+    h6 {
+        font-size: 15px;
+        margin-bottom: 2px;
+    }
+
+    .small {
+        font-size: 13px; /* slightly bigger than default */
+    }
+
+    .print-container {
+        display: none;
+    }
+
+   @@media print {
+
+    /* Hide everything */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only voucher */
+    .print-container, .print-container * {
+        visibility: visible;
+    }
+
+    .print-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    /* Each voucher takes equal space */
+    .voucher-box {
+        flex: 1;
+        border: 1px dashed #000;
+        padding: 6px;
+        margin: 2px 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Compact table */
+    .voucher-table td {
+        padding: 2px 5px;
+        font-size: 11px;
+    }
+
+    .voucher-box strong {
+        font-size: 12px;
+    }
+
+    .voucher-box small {
+        font-size: 10px;
+    }
+
+    /* Remove browser margins */
+    @@page {
+        size: A4;
+        margin: 5mm;
+    }
+}
+</style>
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <h5 class="mb-0 text-white">Fee Voucher Details</h5>
+        <div>
+            <button onclick="window.print()" class="btn btn-light btn-sm">
+                <i class="fa fa-print"></i> Print Voucher
+            </button>
+            
+            @if (!Model.IsPaid)
+            {
+                <a asp-action="Edit" asp-route-id="@Model.iVoucherId" class="btn btn-dark btn-sm">
+                    <i class="fa fa-edit"></i> Edit
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-light btn-sm">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row mb-2 g-2">
+
+            <div class="col-md-4">
+                <div class="border rounded p-2 bg-light h-100">
+                    <small class="text-muted">Student</small>
+                    <div class="fw-bold">@Model.StudentName</div>
+                    <div class="small">Father: @Model.FatherName</div>
+                    <div class="small">GR: @Model.GRNo | @Model.ClassLevel</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded p-2 bg-light h-100">
+                    <small class="text-muted">Voucher</small>
+                    <div class="fw-bold">@Model.FeeMonth.ToString("MMMM yyyy")</div>
+                    <div class="small">Due: @Model.DueDate.ToString("dd MMM yyyy")</div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded p-2 text-center h-100">
+                    <small class="text-muted">Status</small>
+                    <div class="mt-1">
+                        <span class="badge @(Model.IsPaid ? "bg-success" : "bg-danger") px-2 py-1">
+                            @(Model.IsPaid ? "Paid" : "Unpaid")
+                        </span>
+                    </div>
+                    <div class="small mt-1">
+                        @(Model.IsPaid ? "Received" : "Pending")
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+                <strong>Fee Breakdown</strong>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0 align-middle compact-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Fee Description</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @if (Model.AdmissionFee > 0)
+                        {
+                            <tr>
+                                <td>Admission Fee</td>
+                                <td class="text-end">@money(Model.AdmissionFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.AdmissionTestFee > 0)
+                        {
+                            <tr>
+                                <td>Admission Test</td>
+                                <td class="text-end">@money(Model.AdmissionTestFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.MonthlyFee > 0)
+                        {
+                            <tr>
+                                <td>Monthly Fee</td>
+                                <td class="text-end">@moneyReq(Model.MonthlyFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.ExamFee > 0)
+                        {
+                            <tr>
+                                <td>Examination Fee</td>
+                                <td class="text-end">@money(Model.ExamFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.AnnualFee > 0)
+                        {
+                            <tr>
+                                <td>Annual Fee</td>
+                                <td class="text-end">@money(Model.AnnualFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.ArrearsFee > 0)
+                        {
+                            <tr>
+                                <td>Arrears</td>
+                                <td class="text-end">@money(Model.ArrearsFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.PenaltyFee > 0)
+                        {
+                            <tr>
+                                <td class="text-danger">Fine / Penalty</td>
+                                <td class="text-end text-danger">@money(Model.PenaltyFee)</td>
+                            </tr>
+                        }
+
+                        @if (Model.BookStationary > 0)
+                        {
+                            <tr>
+                                <td>Books & Stationary</td>
+                                <td class="text-end">@money(Model.BookStationary)</td>
+                            </tr>
+                        }
+
+                        @if (Model.OtherCharges > 0)
+                        {
+                            <tr>
+                                <td>Other Charges</td>
+                                <td class="text-end">@money(Model.OtherCharges)</td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td>Total Fee</td>
+                            <td class="text-end">@moneyReq(Model.TotalFee)</td>
+                        </tr>
+
+                        @if (Model.LateFee > 0)
+                        {
+                            <tr>
+                                <td>Late Fee</td>
+                                <td class="text-end text-danger">@moneyReq(Model.LateFee)</td>
+                            </tr>
+                        }
+
+                        <tr class="table-primary fw-bold">
+                            <td style="font-size:16px;">Grand Total</td>
+                            <td class="text-end" style="font-size:16px;">
+                                @moneyReq(Model.GrandTotal)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        <div class="mt-4 text-muted small d-flex justify-content-between">
+            <span>
+                <i class="fa fa-info-circle"></i>
+                System generated voucher
+            </span>
+            <span>
+                Voucher #: @Model.iVoucherId
+            </span>
+        </div>
+    </div>
+</div>
+<div class="print-container">
+
+    @for (int i = 0; i < 2; i++)
+    {
+        <div class="voucher-box">
+            <!-- Header -->
+            <div class="text-center border-bottom pb-1 mb-1">
+                <strong style="font-size:15px;">Learners Academy</strong><br />
+                <small>Fee Voucher</small><br />
+                <small class="fw-bold">
+                    @(i == 0 ? "Institute Copy" : i == 1 ? "Student Copy" : "Student Copy")
+                </small>
+                <div class="small text-center mb-1">
+                    Bank: HBL Bank | A/C: 123456789 | Branch: Main Branch
+                </div>
+            </div>
+            
+            <!-- Student Info -->
+            <div class="row small mb-1">
+                <div class="col-6">
+                    <strong>Name:</strong> @Model.StudentName<br />
+                    <strong>GR:</strong> @Model.GRNo<br />
+                    <strong>Class:</strong> @Model.ClassLevel
+                </div>
+                <div class="col-6 text-end">
+                    <strong>Month:</strong> @Model.FeeMonth.ToString("MMM yyyy")<br />
+                    <strong>Due:</strong> @Model.DueDate.ToString("dd MMM")<br />
+                    <strong>Voucher #:</strong> @Model.iVoucherId
+                </div>
+            </div>
+
+            <!-- Fee Table -->
+            <table class="table table-bordered table-sm mb-1 voucher-table">
+                <tbody>
+
+                    @if (Model.AdmissionFee > 0)
+                    {
+                        <tr><td>Admission</td><td class="text-end">@money(Model.AdmissionFee)</td></tr>
+                    }
+                    @if (Model.MonthlyFee > 0)
+                    {
+                        <tr><td>Monthly</td><td class="text-end">@money(Model.MonthlyFee)</td></tr>
+                    }
+                    @if (Model.ExamFee > 0)
+                    {
+                        <tr><td>Exam</td><td class="text-end">@money(Model.ExamFee)</td></tr>
+                    }
+                    @if (Model.AnnualFee > 0)
+                    {
+                        <tr><td>Annual</td><td class="text-end">@money(Model.AnnualFee)</td></tr>
+                    }
+                    @if (Model.ArrearsFee > 0)
+                    {
+                        <tr><td>Arrears</td><td class="text-end">@money(Model.ArrearsFee)</td></tr>
+                    }
+                    @if (Model.PenaltyFee > 0)
+                    {
+                        <tr class="text-danger"><td>Fine</td><td class="text-end">@money(Model.PenaltyFee)</td></tr>
+                    }
+
+                </tbody>
+                <tfoot>
+                    <tr class="fw-bold">
+                        <td>Total</td>
+                        <td class="text-end">@money(Model.TotalFee)</td>
+                    </tr>
+                    @if (Model.LateFee > 0)
+                    {
+                        <tr>
+                            <td>Late Fee</td>
+                            <td class="text-end">@money(Model.LateFee)</td>
+                        </tr>
+                    }
+                    <tr class="fw-bold">
+                        <td>Grand Total</td>
+                        <td class="text-end">@money(Model.GrandTotal)</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <!-- Signature -->
+            <div class="d-flex justify-content-between mt-3 small">
+                <div style="border-top:1px solid #000; width:45%; text-align:center;">
+                    Parent Signature
+                </div>
+                <div style="border-top:1px solid #000; width:45%; text-align:center;">
+                    Authorized Signature
+                </div>
+            </div>
+
+        </div>
+    }
+
+</div>

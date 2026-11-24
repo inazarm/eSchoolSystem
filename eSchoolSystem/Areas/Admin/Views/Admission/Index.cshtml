@@ -1,0 +1,89 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.AdmissionModel>
+@{
+    ViewData["Title"] = "Admission";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<style>
+    td, th {
+        overflow: hidden;
+        white-space: nowrap
+    }
+
+    .p-1 {
+        padding: 5px 5px 5px 15px !important;
+    }
+</style>
+<div class="card">
+    <div class="card-header bg-primary">
+        <span class="bg-primary text-uppercase text-white"><strong> Enrolled Student List<i class="la la-arrow-down"></i></strong></span>
+        <a asp-action="PromotionHistory" class="btn btn-light btn-sm">
+            <i class="fa fa-history"></i> Promotion History
+        </a>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table table-responsive">
+                @*<table id="example1" class="table table-bordered table-striped table-hover table-sm">*@
+                <table id="example2" class="display" style="min-width: 845px">
+                    <thead>
+                        <tr>
+                            @*<th>Image</th>*@
+                            <th>Reg. No</th>
+                            <th>Full Name</th>
+                            @*<th>Father's Name</th>*@
+                            <th>Class Level</th>
+                            <th>Class Section</th>
+                            <th>Admission Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                @*<td><img class="rounded-circle" width="35" src="@FileLocation.Retrive_StdProfileFrmFldr@(string.IsNullOrEmpty(item.PhotoUrl) ? "profile-avatar.jpg" : item.PhotoUrl)" alt="" asp-append-version="true"></td>*@
+                                <td><strong>@item.RegNo</strong></td>
+                                <td><a href="javascript:void(0);"><strong>@item.StudentName</strong></a></td>
+                                <td>@item.ClsLevel</td>
+                                <td>@item.Section</td>
+                                <td>@item.Adm_Date.ToShortDateString()</td>
+                                @*<td>@item.StatusName</td>*@
+                                @*<td>@(item.Isctive?"Yes":"No")</td>*@
+                                @* <td>
+                                    <a asp-action="Edit" asp-route-id="@item.tStudentId" class="btn btn-sm btn-primary"><i class="la la-pencil"></i></a>
+                                    <a href="javascript:void(0);" class="btn btn-sm btn-danger"><i class="la la-trash-o"></i></a>
+                                </td> *@
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.tStudentId"
+                                       class="btn btn-sm btn-primary" title="Edit">
+                                        <i class="la la-pencil"></i>
+                                    </a>
+                                    <a asp-action="Promote" asp-route-id="@item.tStudentId"
+                                       class="btn btn-sm btn-success text-white fw-semibold" title="Promote Student">
+                                        <i class="la la-arrow-up"></i> Promote
+                                    </a>
+                                    @* <a href="javascript:void(0);"
+                                       class="btn btn-sm btn-danger" title="Delete">
+                                        <i class="la la-trash-o"></i>
+                                    </a> *@
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-alt solid fade show">
+                <strong>Information </strong> There is no record available.
+            </div>
+        }
+    </div>
+</div>
+@section scripts {
+
+}
+
+

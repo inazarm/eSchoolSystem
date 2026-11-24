@@ -1,0 +1,143 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.TeacherModel
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .p-1 {
+        padding: 5px 5px 5px 15px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-xl-12 col-xxl-12 col-sm-12">
+        <div class="card">
+            <div class="card-header text-white bg-primary">
+                <span class="text-uppercase font-weight-bold text-white">Teacher Registration <i class="fa fa-graduation-cap"></i></span>
+                <a asp-action="Index" class="btn btn-light btn-sm">
+                    <i class="fa fa-arrow-left"></i> Back
+                </a>
+            </div>
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="card-body">
+                    <div class="row">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="control-label">Teacher Profile Picture</label>
+                                <div class="custom-file form-control-sm">
+                                    <input asp-for="ProfileImage" class="custom-file-input" id="ImageFile">
+                                    <label class="custom-file-label" for="customFile">Choose Profile Picture</label>
+                                </div>
+                                <span asp-validation-for="ProfileImage" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" asp-for="FirstName" class="form-control form-control-sm" placeholder="Enter First Name">
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" asp-for="LastName" class="form-control form-control-sm" placeholder="Enter Last Name">
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Education</label>
+                                <input type="text" asp-for="Qualification" class="form-control form-control-sm" placeholder="Enter Education">
+                                <span asp-validation-for="Qualification" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Contact Number</label>
+                                <input type="text" asp-for="Contact" class="form-control form-control-sm" placeholder="Enter Contact Number">
+                                <span asp-validation-for="Contact" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="text" asp-for="Email" class="form-control form-control-sm" placeholder="Enter Email Address">
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">CNIC Number</label>
+                                <input type="text" asp-for="CNIC" class="form-control form-control-sm" placeholder="Enter CNIC Number">
+                                <span asp-validation-for="CNIC" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" asp-for="DOB" class="form-control form-control-sm" placeholder="2017-06-04">
+                                <span asp-validation-for="DOB" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Gender</label>
+                                <select class="form-control form-control-sm" asp-for="Gender">
+                                    <option value="">---Plese Select Gender---</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Subject Specialist </label>
+                                <input type="text" asp-for="Subject" class="form-control form-control-sm" placeholder="Enter Subject Name">
+                                <span asp-validation-for="Subject" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Salary </label>
+                                <input type="text" asp-for="Salary" class="form-control form-control-sm" placeholder="Enter Salary Amount">
+                                <span asp-validation-for="Salary" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Joining Date</label>
+                                <input type="date" asp-for="JoiningDate" class="datepicker-default form-control form-control-sm" placeholder="04 December, 2022">
+                                <span asp-validation-for="JoiningDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <button type="submit" class="btn btn-primary">
+                                Register <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                            </button>
+                            <button type="reset" class="btn btn-danger">
+                                Clear <span class="btn-icon-right"><i class="fa fa-close"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script type="text/javascript">
+        $('.datepicker').datepicker({
+            weekdaysShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+            showMonthsShort: true
+        })
+        // Add the following code if you want the name of the file appear on select
+        $(".custom-file-input").on("change", function () {
+            var fileName = $(this).val().split("\\").pop();
+            $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+        });
+    </script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

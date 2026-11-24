@@ -1,0 +1,197 @@
+﻿@{
+    ViewData["Title"] = "Student Attendance";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header text-white bg-primary">
+        <span class="text-uppercase font-weight-bold">
+            <i class="fa fa-user-clock"></i> Mark Student-wise Attendance
+        </span>
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="date">Date</label>
+                <input type="date"
+                       id="attendanceDate"
+                       class="form-control form-control-sm"
+                       max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       min="@DateTime.Today.AddDays(-7).ToString("yyyy-MM-dd")"
+                       value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-3">
+                <label for="classId">Class</label>
+                <select id="classId" class="form-control form-control-sm">
+                    <option value="">-- Select Class --</option>
+                    @foreach (var c in ViewBag.Classes)
+                    {
+                        <option value="@c.ClassId">@c.ClassName</option>
+                    }
+                </select>
+            </div>
+             <div class="col-md-3">
+                <label for="studentId">Student</label>
+                <select id="studentId" class="form-control form-control-sm">
+                    <option value="">-- Select Student --</option>
+                </select>
+            </div>
+             <div class="col-md-3">
+                <label for="attendanceStatusId">Attendance Status</label>
+                <select id="attendanceStatusId" name="attendanceStatusId" class="form-control form-control-sm">
+                    <option value="">-- Select Status --</option>
+                    <option value="1">Present</option>
+                    <option value="2">Absent</option>
+                    <option value="3">Leave</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mt-3">
+                <button id="btnPost" class="btn btn-outline-secondary btn-block btn-sm">
+                    Post Attendance
+                </button>
+            </div>
+        </div>
+        <hr />
+        <div id="attendanceSection" style="display:none;">
+            <div class="d-flex justify-content-end mb-2">
+                <button id="btnAllPresent" class="btn btn-sm btn-outline-secondary">
+                    Mark All Present
+                </button>
+            </div>
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>#</th>
+                        <th>GR/Roll No.</th>
+                        <th>Student Name</th>
+                        <th>Attendance Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentBody"></tbody>
+            </table>
+
+            <div class="d-flex justify-content-end">
+                <button id="btnSave" class="btn btn-secondary">
+                    Save Attendance
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let students = [];
+        $(document).ready(function () {
+            $('#classId').on('change', function () {
+                let classId = $(this).val();
+                let $students = $('#studentId');
+                $students.empty()
+                    .append('<option value="">-- Select Student --</option>');
+
+                if (!classId) {
+                    $students.selectpicker('refresh');
+                    return;
+                }
+                $.get('/Admin/Attendance/GetStudentsInClass',
+                    { classId: classId },
+                    function (students)
+                    {
+                        if (!students || students.length === 0)
+                        {
+                            $students.append('<option value="">No Student Found</option>');
+                        }
+                        else
+                        {
+                            students.forEach(s => {
+                                $students.append(
+                                    `<option value="${s.enrollmentId}">
+                                        ${s.fullName} (${s.grNumber})
+                                        </option>`
+                                );
+                            });
+                        }
+                        // THIS IS THE KEY LINE
+                        $students.selectpicker('refresh');
+                    });
+                });
+            $("#btnPost").click(function () {
+                let attendanceDate = $("#attendanceDate").val();
+                let classId = parseInt($("#classId").val());
+                let enrollmentId = parseInt($("#studentId").val());
+                let statusId = parseInt($("#attendanceStatusId").val());
+                //VALIDATIONS
+                if (!attendanceDate) {
+                    Swal.fire("Warning", "Please select attendance date", "warning");
+                    return;
+                }
+                if (!classId) {
+                    Swal.fire("Warning", "Please select class", "warning");
+                    return;
+                }
+                if (!studentId) {
+                    Swal.fire("Warning", "Please select student", "warning");
+                    return;
+                }
+                if (!statusId) {
+                    Swal.fire("Warning", "Please select attendance status", "warning");
+                    return;
+                }
+                //MODEL FOR SINGLE STUDENT
+                let model = {
+                    classId: classId,
+                    attendanceDate: attendanceDate,
+                    enrollmentId: enrollmentId,
+                    statusId: statusId
+                };
+                $.ajax({
+                    url: "/Admin/Attendance/StudentAttendance",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(model),
+                    success: function () {
+                        Swal.fire("Success", "Attendance posted successfully", "success");
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 409) {
+                            Swal.fire(
+                                "Not Found",
+                                xhr.responseJSON?.message ||
+                                "Attendance not marked yet for this student",
+                                "warning"
+                            );
+                        } else {
+                            Swal.fire("Error", "Failed to update attendance", "error");
+                        }
+                    }
+                });
+            });
+        });
+        function renderTable() {
+            let rows = "";
+            students.forEach((s, i) => {
+                rows += `
+                <tr data-enrollmentid="${s.enrollmentId}"
+                    data-sectionid="${s.sectionId}">
+                    <td>${i + 1}</td>
+                    <td>${s.grNumber}</td>
+                    <td>${s.fullName}</td>
+                    <td>
+                        <select class="form-control form-control-sm status-dd"
+                            data-id="${s.enrollmentId}"
+                            data-sectionid="${s.sectionId}">
+                            <option value="">- Select -</option>
+                            <option value="1">Present</option>
+                            <option value="2">Absent</option>
+                            <option value="3">Leave</option>
+                        </select>
+                    </td>
+                </tr>`;
+            });
+
+            $("#studentBody").html(rows);
+        }
+    </script>
+}

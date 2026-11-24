@@ -1,0 +1,8 @@
+@model eSchoolSystem.Areas.Admin.Models.GradeSetupIndexVM
+@{ ViewData["Title"] = "Grade Setup"; }
+<link href="~/css/result-module.css" rel="stylesheet" />
+<div class="sms-result-page"><div class="result-card"><div class="result-card-header"><div><h4><i class="fa fa-star"></i> Grade Setup</h4><small>Manage percentage ranges and pass/fail logic.</small></div><a asp-action="Create" class="btn btn-light btn-sm"><i class="fa fa-plus"></i> New Grade</a></div><div class="result-card-body">
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+<div class="table-responsive"><table class="table table-bordered table-hover result-table"><thead><tr><th>Grade</th><th>Min %</th><th>Max %</th><th>Pass</th><th>Point</th><th>Status</th><th>Action</th></tr></thead><tbody>
+@foreach (var item in Model.Grades) { <tr><td><strong>@item.GradeName</strong></td><td>@item.MinPercentage.ToString("0.##")</td><td>@item.MaxPercentage.ToString("0.##")</td><td><span class="badge @(item.IsPass ? "badge-success" : "badge-danger")">@(item.IsPass ? "Pass" : "Fail")</span></td><td>@(item.GradePoint?.ToString("0.##") ?? "-")</td><td><span class="badge @(item.IsActive ? "badge-primary" : "badge-secondary")">@(item.IsActive ? "Active" : "Inactive")</span></td><td><a asp-action="Edit" asp-route-id="@item.GradeSetupId" class="btn btn-sm btn-outline-primary">Edit</a><form asp-action="ToggleActive" method="post" class="d-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.GradeSetupId" /><button type="submit" class="btn btn-sm btn-outline-warning">@(item.IsActive ? "Disable" : "Enable")</button></form></td></tr> }
+</tbody></table></div></div></div></div>

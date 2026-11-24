@@ -1,0 +1,13 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.FeeVoucherModel>
+@*<option value="">---Please Select Student Name---</option>
+@foreach (var student in Model)
+{
+    <option value="@student.iAdmissionId">@student.GR_Number</option>
+}*@
+<select name="tStudentId" id="tStudentId" class="form-control form-control-sm">
+    <option value="">---Please Select Student Name---</option>
+    @foreach (var student in Model)
+    {
+        <option value="@student.tStudentId">[@student.GRNo] @student.StudentName Monthly Fee @student.MonthlyFee</option>
+    }
+</select>

@@ -1,0 +1,262 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.PromotionModel
+
+@{
+    ViewData["Title"] = "Promote Student";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-xl-12">
+
+        <div class="card">
+
+            <div class="card-header bg-warning text-white">
+                <strong>
+                    <i class="la la-arrow-up"></i>
+                    Promote Student
+                </strong>
+            </div>
+
+            <form asp-action="Promote" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger px-3 pt-2"></div>
+
+                <!-- Hidden Fields -->
+                <input type="hidden" asp-for="AdmissionId" />
+                <input type="hidden" asp-for="StudentId" />
+                <input type="hidden" asp-for="AcademicYearId" />
+
+                <div class="card-body">
+
+                    <!-- Student Banner -->
+                    <div class="alert alert-secondary text-white">
+
+                        <strong>Student:</strong>
+                        @Model.StudentName
+
+                        &nbsp; | &nbsp;
+
+                        <strong>Current Class:</strong>
+                        @Model.CurrentClassName
+
+                        &nbsp; - &nbsp;
+
+                        @Model.CurrentSectionName
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Academic Year -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>Academic Year</label>
+
+                                <input type="text"
+                                       class="form-control form-control-sm"
+                                       value="@Model.AcademicYearName"
+                                       readonly />
+                            </div>
+                        </div>
+
+                        <!-- Promotion Date -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>Promotion Date</label>
+
+                                <input asp-for="PromotionDate"
+                                       type="date"
+                                       class="form-control form-control-sm" />
+
+                                <span asp-validation-for="PromotionDate"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Roll Number -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>Student ID</label>
+
+                                <input asp-for="StudentNo"
+                                       class="form-control form-control-sm" />
+
+                                <span asp-validation-for="StudentNo"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- New Class -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+
+                                <label>New Class</label>
+
+                                <select asp-for="NewClassId"
+                                        class="form-control form-control-sm">
+
+                                    <option value="">
+                                        --- Select Class ---
+                                    </option>
+
+                                    @foreach (var item in ViewBag.ClassList)
+                                    {
+                                        <option value="@item.Value">
+                                            @item.Text
+                                        </option>
+                                    }
+
+                                </select>
+
+                                <span asp-validation-for="NewClassId"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- New Section -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+
+                                <label>New Section</label>
+
+                                <select asp-for="NewSectionId"
+                                        class="form-control form-control-sm">
+
+                                    <option value="">
+                                        --- Select Section ---
+                                    </option>
+
+                                    @foreach (var item in ViewBag.SectionList)
+                                    {
+                                        <option value="@item.Value">
+                                            @item.Text
+                                        </option>
+                                    }
+
+                                </select>
+
+                                <span asp-validation-for="NewSectionId"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Monthly Fee -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>Monthly Fee</label>
+
+                                <input asp-for="MonthlyFee"
+                                       class="form-control form-control-sm" />
+
+                                <span asp-validation-for="MonthlyFee"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Receipt -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>Receipt No</label>
+
+                                <input asp-for="ReceiptNo"
+                                       class="form-control form-control-sm" />
+
+                                <span asp-validation-for="ReceiptNo"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- GR Number -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>GR Number</label>
+
+                                <input asp-for="GRNumber"
+                                       class="form-control form-control-sm" />
+
+                                <span asp-validation-for="GRNumber"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Remarks -->
+                        <div class="col-md-8">
+                            <div class="form-group">
+
+                                <label>Remarks</label>
+
+                                <textarea asp-for="Remarks"
+                                          rows="3"
+                                          class="form-control form-control-sm"></textarea>
+
+                                <span asp-validation-for="Remarks"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Approval -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+
+                                <label>&nbsp;</label>
+
+                                <div class="form-check mt-2">
+
+                                    <input asp-for="IsApproved"
+                                           class="form-check-input"
+                                           type="checkbox" />
+
+                                    <label class="form-check-label">
+                                        Principal Approval
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <button type="submit"
+                                class="btn btn-warning btn-sm text-white">
+
+                            <i class="fa fa-check"></i>
+                            Confirm Promotion
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary btn-sm">
+
+                            <i class="fa fa-arrow-left"></i>
+                            Back
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>

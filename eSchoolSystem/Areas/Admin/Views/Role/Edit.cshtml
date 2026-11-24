@@ -1,0 +1,79 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.RoleModel
+
+@{
+    ViewData["Title"] = "Edit Role";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="card-header bg-primary text-white">
+            <span class="font-weight-bold text-uppercase">
+                Edit Role
+            </span>
+
+            <a asp-action="Index"
+               class="btn btn-light btn-sm float-right">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group">
+                <label>Role Name</label>
+
+                <input asp-for="RoleName"
+                       class="form-control form-control-sm" />
+
+                <span asp-validation-for="RoleName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea asp-for="RoleDescription"
+                          class="form-control form-control-sm"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Is Active</label>
+
+                <select asp-for="IsActive"
+                        class="form-control form-control-sm">
+
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Update
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

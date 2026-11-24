@@ -1,0 +1,105 @@
+﻿using eSchoolSystem.Areas.Admin.Models;
+using eSchoolSystem.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace eSchoolSystem.Areas.Admin.Controllers
+{
+    [Authorize]
+    [Area("Admin")]
+    public class PermissionController : BaseController
+    {
+        private readonly SMSDBContext _context;
+
+        public PermissionController(SMSDBContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index(int roleId = 0)
+        {
+            var model = new PermissionModel();
+
+            var roles = await _context.tbl_AppRole
+                .Where(r => r.IsActive)
+                .ToListAsync();
+
+            ViewBag.Roles = roles;
+
+            if (roleId > 0)
+            {
+                model.RoleId = roleId;
+
+                var menus = await _context.tbl_AppMenu
+                    .Where(m => m.IsActive)
+                    .OrderBy(m => m.DisplayOrder)
+                    .ToListAsync();
+
+                var permissions = await _context.tbl_RolePermission
+                    .Where(r => r.RoleId == roleId)
+                    .ToListAsync();
+
+                model.Menus = menus.Select(menu =>
+                {
+                    var permission = permissions
+                        .FirstOrDefault(p => p.MenuId == menu.Id);
+
+                    return new MenuPermissionModel
+                    {
+                        MenuId = menu.Id,
+                        MenuName = menu.Name,
+
+                        CanView = permission?.CanView ?? false,
+                        CanInsert = permission?.CanInsert ?? false,
+                        CanUpdate = permission?.CanUpdate ?? false,
+                        CanDelete = permission?.CanDelete ?? false,
+
+                        IsAssigned = permission != null
+                    };
+                }).ToList();
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Save(PermissionModel model)
+        {
+            foreach (var item in model.Menus)
+            {
+                var permission = await _context.tbl_RolePermission
+                    .FirstOrDefaultAsync(x =>
+                        x.RoleId == model.RoleId &&
+                        x.MenuId == item.MenuId);
+
+                if (permission == null)
+                {
+                    permission = new RolePermission
+                    {
+                        RoleId = model.RoleId,
+                        MenuId = item.MenuId,
+                        CreatedBy = LoggedInUserId,
+                        CreatedOn = DateTime.UtcNow
+                    };
+
+                    _context.tbl_RolePermission.Add(permission);
+                }
+
+                permission.CanView = item.CanView;
+                permission.CanInsert = item.CanInsert;
+                permission.CanUpdate = item.CanUpdate;
+                permission.CanDelete = item.CanDelete;
+                permission.IsActive = true;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index), new { roleId = model.RoleId });
+        }
+    }
+}

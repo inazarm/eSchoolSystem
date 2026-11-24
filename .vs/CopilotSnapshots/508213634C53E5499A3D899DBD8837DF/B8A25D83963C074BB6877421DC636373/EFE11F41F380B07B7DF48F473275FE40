@@ -1,0 +1,70 @@
+﻿@model IEnumerable<eSchoolSystem.Data.FeeVoucher>
+@{
+    ViewData["Title"] = "Vouchers";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header bg-primary">
+        <span class="bg-primary text-uppercase text-white"><strong> Generated Vouchers list<i class="la la-arrow-down"></i></strong></span>
+        <a asp-action="Create" class="btn btn-light btn-sm">
+            <i class="fa fa-plus-square"></i> Add Voucher
+        </a>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            int sno = 1;
+            <div class="table table-responsive">
+                <table id="example3" class="display" style="min-width: 845px">
+                    <thead>
+                        <tr>
+                            <th>SNo</th>
+                            <th>GR Number</th>
+                            <th>Student Name</th>
+                            <th>Total Fee </th>
+                            <th>Due Date</th>
+                            <th>After Due Date</th>
+                            <th>Status </th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="strong">@sno</td>
+                                <td>@item.GRNo</td>
+                                <td>@item.StudentName</td>
+                                <td>@item.Total</td>
+                                <td>@item.DueDate.ToShortDateString()</td>
+                                <td>@(item.Total + item.LateFee)</td>
+                                <td>
+                                    @if (item.IsPaid == true)
+                                    {
+                                        <span class="badge badge-success">Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">Panding</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@item.VoucherId" class="btn btn-sm btn-outline-primary" title="View Details"><i class="la la-eye"></i></a>
+                                    @* <a asp-action="PrintVoucher" asp-route-id="@item.VoucherId" target="_blank" class="btn btn-sm btn-outline-success" title="Print Voucher"><i class="la la-print"></i></a> *@
+                                </td>
+                            </tr>
+                            sno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-alt solid fade show">
+                <strong>Information </strong> There is no record available.
+            </div>
+        }
+    </div>
+</div>
+

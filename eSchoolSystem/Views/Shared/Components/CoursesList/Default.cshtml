@@ -1,0 +1,6 @@
+﻿@model IEnumerable<eSchoolSystem.Data.Course>
+<option value="" selected>---Please Select Course Name---</option>
+@foreach (var item in Model)
+{
+    <option value="@item.CourseId">[@item.CourseCode] @item.CourseName</option>
+}

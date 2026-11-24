@@ -1,0 +1,280 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.FeeVoucherModel
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var dueDate = DateTime.Today.AddDays(9);
+    if (dueDate.DayOfWeek == DayOfWeek.Saturday)
+    {
+        dueDate = dueDate.AddDays(2);
+    }
+    if (dueDate.DayOfWeek == DayOfWeek.Sunday)
+    {
+        dueDate = dueDate.AddDays(1);
+    }
+}
+
+<div class="card">
+    <div class="card-header bg-primary">
+        <span class="card-title font-weight-bold text-white"><span class="fa fa-address-card"></span> FEE VOUCHER INFORMATION </span>
+        <a asp-action="Index" class="btn btn-light btn-sm">
+            <i class="fa fa-arrow-left"></i> Back
+        </a>
+    </div>
+    <div class="card-body">
+        <form asp-action="create" method="post" id="feeVoucherForm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="StudentName" />
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="form-group">
+                        <label class="form-label">Select Class</label>
+                        @* <select asp-for="tClassId" class="form-control form-control-sm">
+                                    <option value="">---Select Class Level---</option>
+                                    @foreach (var item in ViewBag.ClassLevels)
+                                    {
+                                        <option value="@item.iClassId">[@item.ClassNo] @item.ClassDesc</option>
+                                    }
+                         </select>*@
+                        <select asp-for="tClassId" class="js-example-theme-single">
+                            <option value="">---Select Class Level---</option>
+                            @foreach (var item in ViewBag.ClassLevels)
+                            {
+                                <option value="@item.ClassId">[@item.ClassNo] @item.ClassDesc</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="form-group">
+                        <label class="form-label">Select Student Name</label>
+                        @*  <div id="studentList">
+                                    <select asp-for="tStudentId" id="students" class="form-control form-control-sm">
+                                        <option value="">---Please Select Student Name---</option>
+                                    </select>
+                                </div>*@
+                        <select asp-for="tStudentId" class="js-example-theme-single">
+                            <option value="">---Please Select Student Name---</option>
+                        </select>
+ 
+                    </div>
+                </div>
+            </div>
+            <div id="feeform">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Admission Fee</label>
+                            <input type="number" asp-for="AdmissionFee" class="form-control form-control-sm fee" placeholder="Enter Admission Fee Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Admission Test/Form Charges</label>
+                            <input type="number" asp-for="AdmissionTestFee" class="form-control form-control-sm fee" placeholder="Enter Admission Test/Form Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Examination Fee</label>
+                            <input type="number" asp-for="ExamFee" class="form-control form-control-sm fee" placeholder="Enter Examination Fee Amount">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Annual Fee</label>
+                            <input type="number" asp-for="AnnualFee" class="form-control form-control-sm fee" placeholder="Enter Annual Fee Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Monthly Fee</label>
+                            <input type="number" asp-for="MonthlyFee" class="form-control form-control-sm fee" min="0" step="0.01" placeholder="Enter Monthly Fee Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Arrears Fee</label>
+                            <input type="number" asp-for="ArrearsFee" class="form-control form-control-sm fee" placeholder="Enter Arrears Fee Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Penalty/Fine Charges</label>
+                            <input type="number" asp-for="PenaltyFee" class="form-control form-control-sm fee" placeholder="Enter Penalty/Fine Charges">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Book & Stationary Charges</label>
+                            <input type="number" asp-for="BookStationary" class="form-control form-control-sm fee" placeholder="Enter Book & Stationary Charges">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Other Charges</label>
+                            <input type="number" asp-for="OtherCharges" class="form-control form-control-sm fee" placeholder="Enter Other Charges Amount">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Late Fee</label>
+                            <input type="number" asp-for="LateFee" placeholder="Enter Late fee amount..." class="form-control form-control-sm fee" min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label">Total Fee</label>
+                            <input type="number" asp-for="TotalFee" readonly class="form-control form-control-sm totalFee">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Fees Type</label>
+                        <select class="js-example-theme-single" asp-for="FeeType" id="FeeType" required>
+                            @foreach (var item in ViewBag.FeeType)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Fee Voucher Month</label>
+                        <input type="month" asp-for="FeeMonth" value="@DateTime.Now.ToString("yyyy-MM")" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Due Date</label>
+                        <input type="date" asp-for="DueDate" value="@dueDate.ToString("yyyy-MM-dd")" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <button type="submit" class="btn btn-primary">
+                        Create <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                    </button>
+                    <button type="reset" class="btn btn-danger">
+                        Clear <span class="btn-icon-right"><i class="fa fa-close"></i></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#tClassId").change(function () {
+                //debugger
+                var classId = $(this).val();
+                //alert(classId);
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GetStudents")",
+                    data: { classId: classId },
+                    success: function (students) {
+                        $("#tStudentId").empty();
+                        if (students.length>0) {
+                            $("#tStudentId").append("<option value=''>Please Select Name</option>");
+                            //$("#tStudentId").append("<option value='0'>Select all student of the class</option>");
+                            $.each(students, function (index, student) {
+                                $("#tStudentId").append("<option value='" + student.tStudentId + "'>[" + student.grNo + "] " + student.studentName + "</option>");
+                                //console.info(students);
+                            });
+                        }else{
+                            $("#tStudentId").append("<option value=''>No result found!</option>");
+                        }
+                        
+                    }
+                });
+            });
+            $("#tStudentId").change(function () {
+                //debugger
+                //var selectedId = $(this).attr("id"); 
+                var stdId = $(this).val();
+                var stdName = $("#StudentName").val($(this).find("option:selected").text());
+                //alert(stdName);
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GetMonthlyFee")",
+                    data: { sId: stdId },
+                    success: function (fees) {
+                        //$("#students").hide();
+                        $("#MonthlyFee").val(fees.monthlyFee);
+                        $('#TotalFee').val(fees.monthlyFee);
+                        console.info(fees);
+                    }
+                });
+            });
+           
+        });
+        function calculateTotal() {
+            var total = 0;
+            $('#feeform input.fee').not('#LateFee').not('#TotalFee').each(function () {
+                total += parseFloat($(this).val()) || 0;
+            });
+
+            var lateFee = parseFloat($('#LateFee').val()) || 0;
+            $('#TotalFee').val(total.toFixed(2));
+            $('#TotalFee').attr('title', 'Grand total including late fee: ' + (total + lateFee).toFixed(2));
+        }
+
+        $('#feeform input.fee').on('input', calculateTotal);
+
+        $('#FeeType').on('change', function () {
+            var selectedText = $(this).find('option:selected').text().toLowerCase();
+            if (selectedText.indexOf('late') >= 0) {
+                $('#LateFee').focus();
+            } else if (selectedText.indexOf('tuition') >= 0 || selectedText.indexOf('monthly') >= 0) {
+                $('#MonthlyFee').focus();
+            }
+        });
+
+        $('#feeVoucherForm').on('submit', function (event) {
+            if (!$('#tStudentId').val()) {
+                event.preventDefault();
+                alert('Please select a student.');
+                $('#tStudentId').trigger('change');
+                return;
+            }
+
+            var hasFeeAmount = false;
+            $('#feeform input.fee').not('#TotalFee').each(function () {
+                if ((parseFloat($(this).val()) || 0) > 0) {
+                    hasFeeAmount = true;
+                }
+            });
+
+            if (!hasFeeAmount) {
+                event.preventDefault();
+                alert('Please enter at least one fee amount.');
+                $('#MonthlyFee').focus();
+            }
+        });
+        //var s = '<select asp-for="tStudentId" class="form-control form-control-sm">';
+        //s += '<option value="-1">Please Select a Course</option>';
+        //for (var i = 0; i < students.length; i++) {
+        //    s += '<option value="' + students[i].iAdmissionId + '">' + students[i].iAdmissionId + '</option>';
+        //}
+        //console.info(s);
+        //s+='</select>';
+        //$("#students").html(s);
+        //$("#students").empty();
+        //$("#students").append("<option value=''>---Select Student---</option>");
+
+        // Loop through the students and add them to the second dropdown list
+        //$.each(students, function (index, student) {
+            //$("#students").append("<option value='" + student.iAdmissionId + "'>" + student.tStudentId + "</option>");
+        //});
+    </script>
+   
+}
+

@@ -1,0 +1,164 @@
+@model eSchoolSystem.Areas.Admin.Models.ResultPublishVM
+@{
+    ViewData["Title"] = "Publish Result";
+}
+<link href="~/css/result-module.css" rel="stylesheet" />
+
+
+<div class="sms-result-page">
+    <div class="result-card">
+        <div class="result-card-header">
+            <div>
+                <h4><i class="fa fa-lock"></i> Publish / Lock Result</h4>
+                <small>Publish verified results and lock them to prevent accidental editing.</small>
+            </div>
+        </div>
+        <div class="result-card-body">
+            @if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+            @if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+
+            <form method="get" asp-action="Index" class="filter-box">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <label>Academic Year <span class="text-danger">*</span></label>
+                        <select name="academicYearId" id="AcademicYearId" class="form-control">
+                            <option value="">-- Select Year --</option>
+                            @foreach (var item in Model.AcademicYears)
+                            {
+                                <option value="@item.Value" selected="@(Model.AcademicYearId?.ToString() == item.Value ? "selected" : null)">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label>Exam / Test <span class="text-danger">*</span></label>
+                        <select name="examId" id="ExamId" class="form-control">
+                            <option value="">-- Select Exam --</option>
+                            @foreach (var item in Model.Exams)
+                            {
+                                <option value="@item.Value" selected="@(Model.ExamId?.ToString() == item.Value ? "selected" : null)">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <label>Class <small class="text-muted">(Optional)</small></label>
+                        <select name="classId" id="ClassId" class="form-control">
+                            <option value="">-- All Classes --</option>
+                            @foreach (var item in Model.Classes)
+                            {
+                                <option value="@item.Value" selected="@(Model.ClassId?.ToString() == item.Value ? "selected" : null)">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-2 d-flex align-items-end">
+                        <button class="btn btn-primary btn-block" type="submit"><i class="fa fa-search"></i> Check</button>
+                    </div>
+                </div>
+            </form>
+
+            @if (Model.AcademicYearId.HasValue && Model.ExamId.HasValue)
+            {
+                <div class="publish-status-box">
+                    <div class="row">
+                        <div class="col-md-3"><div class="mini-stat"><span>Students</span><strong>@Model.Status.TotalStudents</strong></div></div>
+                        <div class="col-md-3"><div class="mini-stat"><span>Result Rows</span><strong>@Model.Status.TotalResultRows</strong></div></div>
+                        <div class="col-md-3"><div class="mini-stat"><span>Published</span><strong>@(Model.Status.IsPublished ? "Yes" : "No")</strong></div></div>
+                        <div class="col-md-3"><div class="mini-stat"><span>Locked</span><strong>@(Model.Status.IsLocked ? "Yes" : "No")</strong></div></div>
+                    </div>
+                    <div class="mt-3">
+                        @if (!Model.Status.HasResultData)
+                        {
+                            <div class="alert alert-warning mb-0">@Model.Status.Message</div>
+                        }
+                        else
+                        {
+                            <form asp-action="Publish" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="academicYearId" value="@Model.AcademicYearId" />
+                                <input type="hidden" name="examId" value="@Model.ExamId" />
+                                <input type="hidden" name="classId" value="@Model.ClassId" />
+                                <input type="hidden" name="lockResult" value="true" />
+                                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Publish & Lock</button>
+                            </form>
+                            <form asp-action="Publish" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="academicYearId" value="@Model.AcademicYearId" />
+                                <input type="hidden" name="examId" value="@Model.ExamId" />
+                                <input type="hidden" name="classId" value="@Model.ClassId" />
+                                <input type="hidden" name="lockResult" value="false" />
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-upload"></i> Publish Only</button>
+                            </form>
+                            <form asp-action="Unpublish" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="academicYearId" value="@Model.AcademicYearId" />
+                                <input type="hidden" name="examId" value="@Model.ExamId" />
+                                <input type="hidden" name="classId" value="@Model.ClassId" />
+                                <button type="submit" class="btn btn-warning"><i class="fa fa-undo"></i> Unpublish</button>
+                            </form>
+                            @if (Model.Status.IsLocked)
+                            {
+                                <form asp-action="Unlock" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="academicYearId" value="@Model.AcademicYearId" />
+                                    <input type="hidden" name="examId" value="@Model.ExamId" />
+                                    <input type="hidden" name="classId" value="@Model.ClassId" />
+                                    <button type="submit" class="btn btn-danger"><i class="fa fa-unlock"></i> Unlock</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="Lock" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="academicYearId" value="@Model.AcademicYearId" />
+                                    <input type="hidden" name="examId" value="@Model.ExamId" />
+                                    <input type="hidden" name="classId" value="@Model.ClassId" />
+                                    <button type="submit" class="btn btn-dark"><i class="fa fa-lock"></i> Lock</button>
+                                </form>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+
+            <h5 class="font-weight-bold">Available Result Data</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover result-table">
+                    <thead><tr><th>Year</th><th>Exam</th><th>Class</th><th>Students</th><th>Rows</th><th>Published</th><th>Locked</th><th>Action</th></tr></thead>
+                    <tbody>
+                    @foreach (var row in Model.SummaryRows)
+                    {
+                        <tr>
+                            <td>@row.AcademicYearName</td><td>@row.ExamName</td><td>@row.ClassName</td><td>@row.TotalStudents</td><td>@row.TotalResultRows</td>
+                            <td><span class="badge @(row.IsPublished ? "badge-success" : "badge-secondary")">@(row.IsPublished ? "Published" : "Draft")</span></td>
+                            <td><span class="badge @(row.IsLocked ? "badge-danger" : "badge-info")">@(row.IsLocked ? "Locked" : "Editable")</span></td>
+                            <td><a class="btn btn-sm btn-outline-primary" asp-action="Index" asp-route-academicYearId="@row.AcademicYearId" asp-route-examId="@row.ExamId" asp-route-classId="@row.ClassId">Select</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+$(function () {
+    var selectedExamId = '@(Model.ExamId?.ToString() ?? "")';
+    function loadExams(selectedValue) {
+        var academicYearId = $('#AcademicYearId').val();
+        var classId = $('#ClassId').val();
+        var $exam = $('#ExamId');
+        $exam.empty().append('<option value="">-- Select Exam --</option>');
+        if (!academicYearId) return;
+        $.get('@Url.Action("GetExams", "ResultPublish", new { area = "Admin" })',
+            { academicYearId: academicYearId, classId: classId || null },
+            function (data) {
+                $.each(data, function (i, item) { $exam.append($('<option></option>').val(item.value).text(item.text)); });
+                if (selectedValue) $exam.val(selectedValue);
+            });
+    }
+    $('#AcademicYearId, #ClassId').on('change', function () { loadExams(''); });
+    if ($('#AcademicYearId').val()) { loadExams(selectedExamId); }
+});
+</script>
+}

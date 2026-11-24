@@ -1,0 +1,181 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.FeeVoucherModel
+@{
+    ViewData["Title"] = "Voucher Edit";
+}
+<style>
+    .form-control-sm {
+        padding: 3px 6px;
+        font-size: 12px;
+    }
+
+    label.small {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+
+    .card-body {
+        padding: 10px;
+    }
+</style>
+<div class="card">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <span class="mb-0 text-white"><i class="fa fa-address-card"></i> Fee Voucher Details</span>
+        <div>
+            <a asp-action="Index" class="btn btn-light btn-sm">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <form asp-action="create" method="post">
+            <input type="hidden" asp-for="StudentName" />
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Student GR. Number</label>
+                        <input type="text" asp-for="GRNo" class="form-control form-control-sm" placeholder="Student GR. Number" disabled>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Student Full Name</label>
+                        <input type="text" asp-for="StudentName" class="form-control form-control-sm" placeholder="Student Full Name" disabled>
+                    </div>
+                </div>
+            </div>
+          
+            <div id="feeform" class="p-2">
+
+                <!-- Fees Grid -->
+                <div class="row g-2">
+
+                    <div class="col-md-2">
+                        <label class="small">Admission</label>
+                        <input type="number" asp-for="AdmissionFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Test</label>
+                        <input type="number" asp-for="AdmissionTestFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Exam</label>
+                        <input type="number" asp-for="ExamFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Annual</label>
+                        <input type="number" asp-for="AnnualFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Monthly</label>
+                        <input type="number" asp-for="MonthlyFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Arrears</label>
+                        <input type="number" asp-for="ArrearsFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Fine</label>
+                        <input type="number" asp-for="PenaltyFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Books</label>
+                        <input type="number" asp-for="BookStationary" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Other</label>
+                        <input type="number" asp-for="OtherCharges" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="small">Late</label>
+                        <input type="number" asp-for="LateFee" class="form-control form-control-sm fee" />
+                    </div>
+
+                    <!-- Total Box -->
+                    <div class="col-md-4 d-flex align-items-end">
+                        <div class="w-100 text-center bg-light border rounded p-2 font-weight-bold">
+                            <small class="fw-bold">Total</small>
+                            <h5 class="mb-0 text-primary fw-bolder" id="totalDisplay">0</h5>
+                            <input type="hidden" asp-for="TotalFee" id="TotalFee" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Fees Type</label>
+                        <select class="js-example-theme-single" asp-for="FeeType" required>
+                            @foreach (var item in ViewBag.FeeType)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Fee Voucher Month</label>
+                        <input type="month" asp-for="FeeMonth" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        <label class="form-label">Select Due Date</label>
+                        <input type="date" asp-for="DueDate" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <button type="submit" class="btn btn-primary" asp-route-id="@Model.iVoucherId">
+                        Update <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function calculateTotal() {
+                let total = 0;
+
+                $('.fee').each(function() {
+                    total += parseFloat($(this).val()) || 0;
+                });
+
+                $('#TotalFee').val(total);
+                $('#totalDisplay').text(total.toLocaleString());
+            } $(document).on('input', '.fee', function() {
+                calculateTotal();
+            });
+            calculateTotal();
+        });
+        // $('#feeform input').change(function () {
+        //     var total = 0;
+        //     var totalFees = 0;
+        //     $('#TotalFee').val('');
+        //     $('#feeform input').each(function () {
+        //         total += parseInt($(this).val()) || 0;
+        //         totalFees += parseInt($(this).val()) || 0;
+        //     });
+        //     var lateFee = $('#LateFee').val();
+        //     if (!isNaN(parseFloat(lateFee))) {
+        //         totalFees -= parseFloat(lateFee);
+        //     }
+        //     $('#TotalFee').val(totalFees);
+        // });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

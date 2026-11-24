@@ -1,0 +1,68 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.CourseModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-lg-12">
+		<div class="card">
+			<div class="card-header text-white bg-primary">
+				<span class="text-uppercase font-weight-bold text-white">Add New Course Details <i class="fa fa-list"></i></span>
+				<a asp-action="Create" class="btn btn-light btn-sm">
+					<i class="fa fa-arrow-left"></i> Back to List
+				</a>
+			</div>
+			<div class="card-body">
+				@if (!ViewData.ModelState.IsValid)
+				{
+					<div class="alert alert-danger alert-dismissible alert-alt solid fade show">
+						<button type="button" class="close h-100" data-dismiss="alert" aria-label="Close">
+							<span><i class="mdi mdi-close"></i></span>
+						</button>
+						<strong>Message! </strong>@ViewData.ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault()?.ErrorMessage
+					</div>
+				}
+				<form asp-action="Create">
+					<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+					<div class="row">
+						<div class="col-lg-6 col-md-6 col-sm-12">
+							<div class="form-group">
+								<label class="form-label">Course Name</label>
+								<input asp-for="courseName" class="form-control" placeholder="Enter Course Name..."  />
+								<span asp-validation-for="courseName" class="text-danger"></span>
+							</div>
+						</div>
+						<div class="col-lg-6 col-md-6 col-sm-12">
+							<div class="form-group">
+								<label class="form-label">Course Code</label>
+								<input asp-for="courseCode" class="form-control" placeholder="Enter Course Code..." />
+								<span asp-validation-for="courseCode" class="text-danger"></span>
+							</div>
+						</div>
+						<div class="col-lg-12 col-md-12 col-sm-12">
+							<div class="form-group">
+								<label class="form-label">Course Details</label>
+								<textarea asp-for="courseDecscription" class="form-control" rows="3" placeholder="Enter course Descriptions..."></textarea>
+								<span asp-validation-for="courseDecscription" class="text-danger"></span>
+							</div>
+						</div>
+						<div class="col-lg-12 col-md-12 col-sm-12">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Save <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                            </button>                           
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+@section scripts{
+	
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
+

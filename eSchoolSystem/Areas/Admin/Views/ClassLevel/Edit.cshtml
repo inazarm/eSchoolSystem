@@ -1,0 +1,80 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.ClassLevelModel
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Class Level</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active"><a asp-action="Index">Class Level</a></li>
+            <li class="breadcrumb-item active"><a asp-action="Edit">Update Class Level</a></li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-12 col-xxl-12 col-sm-12">
+        <div class="card">
+            <form asp-action="Edit" method="post">
+                <div class="card-header">
+                    <div class="welcome-text">
+                        <h4>Update Class Level Information</h4>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <a asp-action="Index" class="btn btn-rounded btn-primary btn-sm float-right">
+                                    <span class="btn-icon-left text-primary">
+                                        <i class="fa fa-arrow-rotate-back color-info"></i>
+                                    </span>Back to list
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="form-group">
+                                <label class="form-label">Class Number</label>
+                                <input asp-for="clsNo" class="form-control form-control-sm" required placeholder="Enter Class Number..." />
+                                <span asp-validation-for="clsNo" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-sm-8">
+                            <div class="form-group">
+                                <label class="form-label">Class Name</label>
+                                <input asp-for="clsName" class="form-control form-control-sm" required placeholder="Enter Class Name..." />
+                                <span asp-validation-for="clsName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Class Description</label>
+                                <textarea asp-for="clsDesc" class="form-control form-control-sm" rows="2" placeholder="Enter Class Description..."></textarea>
+                                <span asp-validation-for="clsDesc" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Update <span class="btn-icon-right"><i class="fa fa-pen-square"></i></span>
+                            </button>
+                            <button type="reset" class="btn btn-dark btn-sm">
+                                Clear <span class="btn-icon-right"><i class="fa fa-arrow-rotate-back"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

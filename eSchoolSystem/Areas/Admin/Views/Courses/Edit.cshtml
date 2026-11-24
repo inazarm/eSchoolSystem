@@ -1,0 +1,80 @@
+﻿@model eSchoolSystem.Data.Course
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Update Course</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active"><a asp-action="Index">Courses</a></li>
+            <li class="breadcrumb-item active font-weight-bold"><a asp-action="Edit">Update Courses</a></li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Enter Course Details...</h4>
+                <a asp-action="Index" class="btn btn-rounded btn-primary btn-sm float-right">
+                    <span class="btn-icon-left text-primary">
+                        <i class="fa fa-arrow-rotate-back color-info"></i>
+                    </span>Back to list
+                </a>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="CourseId" />
+                    <div class="row">
+                        <div class="col-lg-5 col-md-5 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Course Name</label>
+                                <input asp-for="CourseName" class="form-control" />
+                                <span asp-validation-for="CourseName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Course Code</label>
+                                <input asp-for="CourseCode" class="form-control" readnly />
+                                <span asp-validation-for="CourseCode" class="text-danger"></span>
+                            </div>
+                        </div>
+                         <div class="col-lg-3 col-md-3 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select asp-for="CourseStatus" class="form-control">
+                                    <option value="@true" >Active</option>
+                                    <option value="@false" >InActive</option>
+                                </select>
+                                <span asp-validation-for="CourseStatus" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Course Details</label>
+                                <textarea asp-for="CourseDecscription" class="form-control" rows="5"></textarea>
+                                <span asp-validation-for="CourseDecscription" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Update <span class="btn-icon-right"><i class="fa fa-check"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

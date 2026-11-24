@@ -1,0 +1,75 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.ClassSectionModel
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4>Update Class Section</h4>
+        </div>
+    </div>
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active"><a asp-action="Index">Class Section</a></li>
+            <li class="breadcrumb-item active"><a asp-action="Edit">Update Section</a></li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xl-12 col-xxl-12 col-sm-12">
+        <div class="card">
+            <form asp-action="Edit" method="post">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <p class="p-1 bg-primary text-uppercase text-white"><strong>Class Section Information <i class="la la-arrow-down"></i></strong></p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <a asp-action="Index" class="btn btn-rounded btn-primary float-right">
+                                    <span class="btn-icon-left text-primary">
+                                        <i class="fa fa-plus color-info"></i>
+                                    </span>Back to list
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <div class="form-group">
+                                <label class="form-label">Section Number</label>
+                                <input asp-for="SectionNo" class="form-control form-control-sm" required placeholder="Enter Class Section Number..." />
+                                <span asp-validation-for="SectionNo" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-sm-8">
+                            <div class="form-group">
+                                <label class="form-label">Section Name</label>
+                                <input asp-for="SectionName" class="form-control form-control-sm" required placeholder="Enter Class Section Name..." />
+                                <span asp-validation-for="SectionName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label">Section Description</label>
+                                <textarea asp-for="SectionDesc" class="form-control form-control-sm" rows="2" placeholder="Enter Class Section Description..."></textarea>
+                                <span asp-validation-for="SectionDesc" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <button type="submit" class="btn btn-primary">Update Section</button>
+                        <button type="reset" class="btn btn-light">Clear</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

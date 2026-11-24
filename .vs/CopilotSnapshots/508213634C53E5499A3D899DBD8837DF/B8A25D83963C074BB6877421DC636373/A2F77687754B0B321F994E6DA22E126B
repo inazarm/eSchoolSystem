@@ -1,0 +1,160 @@
+﻿using eSchoolSystem.Areas.Admin.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using eSchoolSystem.Data;
+using System.Linq;
+using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+
+namespace eSchoolSystem.Areas.Admin.Controllers
+{
+    [Authorize]
+    [Area("Admin")]
+    public class PostVoucherController : BaseController
+    {
+        private readonly SMSDBContext _dBContext = null;
+        public PostVoucherController(SMSDBContext schoolDBContext)
+        {
+            _dBContext = schoolDBContext;
+        }
+        // GET: PostVoucherController
+        public ActionResult Index()
+        {
+            try
+            {
+                var FeeVoucherList = _dBContext.tbl_FeeVoucher.Where(v => v.IsDeleted == false && v.IsPaid == false).ToList();
+                return View(FeeVoucherList);
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
+
+        // GET: PostVoucherController/Details/5
+        public ActionResult Details(int id)
+        {
+            
+            return View();
+        }
+
+        // GET: PostVoucherController/Create
+        public ActionResult Create(int id)
+        {
+            var vdetails = _dBContext.tbl_FeeVoucher
+                .FirstOrDefault(voucher => voucher.VoucherId == id && !voucher.IsDeleted && !voucher.IsPaid);
+            if (vdetails == null)
+            {
+                return NotFound();
+            }
+
+            PostVoucherModel feePayment = new PostVoucherModel();
+            feePayment.tVoucherId = vdetails.VoucherId;
+            feePayment.tStudentId = vdetails.StudentId;
+            feePayment.StudentName = vdetails.StudentName;
+            feePayment.GRNo = vdetails.GRNo;
+            feePayment.TotalFee =(int)vdetails.Total;
+            feePayment.GrandTotal =(int)vdetails.GrandTotal;
+            feePayment.FeeMonth = vdetails.FeesMonth;
+            feePayment.DueDate =vdetails.DueDate;
+            feePayment.PaymentDate =Convert.ToDateTime(DateTime.Now.ToString("yyyy/MM/dd"));
+            return PartialView(feePayment);
+        }
+
+        // POST: PostVoucherController/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Create(PostVoucherModel model, int id)
+        {
+            if (model.PaymentReceived <= 0)
+            {
+                ModelState.AddModelError(nameof(model.PaymentReceived), "Payment amount must be greater than zero.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var voucher = await _dBContext.tbl_FeeVoucher
+                .FirstOrDefaultAsync(item => item.VoucherId == id && !item.IsDeleted && !item.IsPaid);
+            if (voucher == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                        voucher.ModifiedOn =Convert.ToDateTime(DateTime.Now.ToShortDateString());
+                        voucher.ModifiedBy = LoggedInUserId;
+                        voucher.Status = "Paid";
+                        voucher.IsPaid = true;
+                        voucher.Remarks =model.PaymentRemarks ?? "Paid";
+
+                        FeesPayment payment = new FeesPayment();
+                        payment.VoucherId = id;
+                        payment.StudentId = voucher.StudentId;
+                        payment.PaymentDate = model.PaymentDate.Value;
+                        payment.PaymentReceived = model.PaymentReceived.Value;
+                        payment.PaymentRemarks = voucher.Remarks;
+                        payment.Arrears = model.Arrears.GetValueOrDefault();
+                        payment.CaryForword = payment.Arrears;
+                        payment.Status = true;
+                        payment.CreatedOn = DateTime.Now;
+                        payment.CreatedBy = LoggedInUserId;
+                        await _dBContext.AddAsync(payment);
+                        await _dBContext.SaveChangesAsync();
+                        return RedirectToAction("Index", "Voucher", new { area = "Admin" });
+                    }
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        // GET: PostVoucherController/Edit/5
+        public ActionResult Edit(int id)
+        {
+            return View();
+        }
+
+        // POST: PostVoucherController/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(int id, IFormCollection collection)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        // GET: PostVoucherController/Delete/5
+        public ActionResult Delete(int id)
+        {
+            return View();
+        }
+
+        // POST: PostVoucherController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(int id, IFormCollection collection)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+    }
+}

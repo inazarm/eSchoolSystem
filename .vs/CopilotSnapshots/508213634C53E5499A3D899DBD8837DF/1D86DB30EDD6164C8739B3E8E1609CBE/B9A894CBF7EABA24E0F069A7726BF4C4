@@ -1,0 +1,9 @@
+﻿@{
+    ViewData["Title"] = "Access denied";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="alert alert-danger mt-4" role="alert">
+    <h4 class="alert-heading">Access denied</h4>
+    <p class="mb-0">Your role does not have permission to access this page or perform this action.</p>
+</div>

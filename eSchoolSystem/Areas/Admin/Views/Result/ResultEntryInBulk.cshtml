@@ -1,0 +1,187 @@
+@model eSchoolSystem.Areas.Admin.Models.StudentResultEntryViewModel
+@{
+    ViewData["Title"] = "Bulk Result Entry";
+}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div>
+            <h5 class="card-title text-white fw-semibold font-weight-bold"><i class="fa fa-users"></i> Bulk Result Entry</h5>
+            <div class="sms-card-subtitle">Enter all students' marks for one class and exam</div>
+        </div>
+        <a asp-action="Index" class="btn btn-light btn-sm sms-action-btn mt-2 mt-md-0">
+            <i class="fa fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+
+    <div class="sms-card">
+        <form asp-area="Admin" asp-controller="Result" asp-action="ResultEntryInBulk" method="post" id="bulkResultForm">
+            @Html.AntiForgeryToken()
+
+            <div class="card-body">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success"><i class="fa fa-check-circle"></i> @TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> @TempData["Error"]</div>
+                }
+
+                <div class="alert alert-success small text-black-50">
+                    <strong>Steps:</strong> Select Academic Session → Class → Exam/Test. The student grid will load automatically.
+                </div>
+
+                <div class="sms-filter-box">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="sms-label">Academic Session</label>
+                            <select id="AcademicYearId" class="form-control form-control-sm" asp-items="Model.AcademicYear">
+                                <option value="">-- Select Session --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label class="sms-label">Class</label>
+                            <select id="ClassId" class="form-control form-control-sm" asp-items="Model.Classes">
+                                <option value="">-- Select Class --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label class="sms-label">Exam/Test</label>
+                            <select id="ExamId" class="form-control form-control-sm">
+                                <option value="">-- Select Exam --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="AcademicYearId" id="HiddenAcademicYearId" />
+                <input type="hidden" name="ClassId" id="HiddenClassId" />
+                <input type="hidden" name="ExamId" id="HiddenExamId" />
+
+                <div id="bulkResultContainer" class="sms-empty-state">
+                    <i class="fa fa-table"></i>
+                    <h5>Select filters to load student grid</h5>
+                    <p class="mb-0">The grid will show all active students of the selected class.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-footer">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const academicYear = $('#AcademicYearId');
+            const classDropdown = $('#ClassId');
+            const examDropdown = $('#ExamId');
+            const resultContainer = $('#bulkResultContainer');
+
+            function refreshPicker(el) {
+                if ($.fn.selectpicker) {
+                    el.selectpicker('refresh');
+                }
+            }
+
+            function setHiddenFields() {
+                $('#HiddenAcademicYearId').val(academicYear.val());
+                $('#HiddenClassId').val(classDropdown.val());
+                $('#HiddenExamId').val(examDropdown.val());
+            }
+
+            function resetGrid(message) {
+                resultContainer.html('<div class="sms-empty-state"><i class="fa fa-table"></i><h5>' + message + '</h5></div>');
+            }
+
+            function loadExams() {
+                const classId = classDropdown.val();
+                const academicYearId = academicYear.val();
+                setHiddenFields();
+
+                examDropdown.empty().append('<option value="">-- Select Exam --</option>');
+                refreshPicker(examDropdown);
+                resetGrid('Please select exam/test');
+
+                if (!classId || !academicYearId) {
+                    resetGrid('Select academic session and class');
+                    return;
+                }
+
+                $.get('/Admin/Result/GetExamsByClass', { classId: classId, academicYearId: academicYearId }, function (data) {
+                    examDropdown.empty();
+                    if (!data || data.length === 0) {
+                        examDropdown.append('<option value="">No exams available</option>');
+                        resetGrid('No exam scheduled for selected class');
+                    } else {
+                        examDropdown.append('<option value="">-- Select Exam --</option>');
+                        $.each(data, function (i, exam) {
+                            examDropdown.append('<option value="' + exam.examId + '">' + exam.examName + '</option>');
+                        });
+                    }
+                    refreshPicker(examDropdown);
+                });
+            }
+
+            function loadGrid() {
+                const classId = classDropdown.val();
+                const examId = examDropdown.val();
+                const academicYearId = academicYear.val();
+                setHiddenFields();
+
+                if (!classId || !examId || !academicYearId) {
+                    resetGrid('Select all filters to load students');
+                    return;
+                }
+
+                resultContainer.html('<div class="text-center text-muted py-4"><div class="spinner-border text-primary mb-2"></div><br/>Loading students...</div>');
+
+                $.get('/Admin/Result/LoadBulkResultGrid', { classId: classId, examId: examId, academicYearId: academicYearId }, function (data) {
+                    resultContainer.html(data);
+                });
+            }
+
+            academicYear.on('change', loadExams);
+            classDropdown.on('change', loadExams);
+            examDropdown.on('change', loadGrid);
+
+            $(document).on('keyup change', '.bulk-marks-input', function () {
+                const total = 100;
+                const value = parseFloat(this.value);
+                if (!isNaN(value) && (value < 0 || value > total)) {
+                    Swal.fire({ icon: 'error', title: 'Invalid Marks', text: 'Marks must be between 0 and 100.' });
+                    this.value = '';
+                }
+            });
+
+            $(document).on('submit', '#bulkResultForm', function (e) {
+                e.preventDefault();
+                const form = this;
+                setHiddenFields();
+
+                if ($('.bulk-marks-input').length === 0) {
+                    Swal.fire({ icon: 'warning', title: 'No Grid Loaded', text: 'Please select session, class and exam first.' });
+                    return;
+                }
+
+                Swal.fire({
+                    icon: 'question',
+                    title: 'Confirm Bulk Save',
+                    text: 'Do you want to save all entered marks?',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, Save',
+                    cancelButtonText: 'Cancel'
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        Swal.fire({ title: 'Saving Results...', allowOutsideClick: false, didOpen: function () { Swal.showLoading(); } });
+                        $(form).off('submit');
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

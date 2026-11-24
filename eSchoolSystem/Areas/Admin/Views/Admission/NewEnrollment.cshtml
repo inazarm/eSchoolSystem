@@ -1,0 +1,107 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.StudentModel>
+@{
+    ViewData["Title"] = "Student Enrollment";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    td, th {
+        vertical-align: middle !important;
+    }
+
+    .student-img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0 text-white">
+                    <i class="la la-user-plus"></i>
+                    Student Enrollment – Pending Admissions
+                </h5>
+                <small>
+                    Select a registered student below to complete their school enrollment.
+                </small>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3 text-right">
+                    <a asp-action="Index" class="btn btn-outline-primary btn-sm">
+                        <i class="fa fa-arrow-left"></i> Back
+                    </a>
+                </div>
+
+                @if (Model.Any())
+                {
+                    <div class="table-responsive table-sm">
+                        <table id="example2" class="display">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Student Name</th>
+                                    <th>Father / Guardian</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Enroll Student</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <img class="rounded-circle student-img"
+                                                 src="@FileLocation.Retrive_StdProfileFrmFldr@(string.IsNullOrEmpty(item.PhotoUrl) ? "profile-avatar.jpg" : item.PhotoUrl)"
+                                                 alt="Student Image"
+                                                 asp-append-version="true" />
+                                        </td>
+
+                                        <td>
+                                            <strong>@item.FullName</strong>
+                                        </td>
+
+                                        <td>
+                                            @item.GuardianName
+                                        </td>
+
+                                        <td>
+                                            <span class="badge badge-warning">
+                                                @item.StatusName
+                                            </span>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <a asp-action="Edit"
+                                                   asp-route-id="@item.StudentId"
+                                                   class="btn btn-sm btn-success"
+                                                   title="Click to Enroll Student">
+                                                <i class="la la-check-circle"></i> Enroll
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center p-4">
+                        <i class="la la-info-circle fa-2x text-muted"></i>
+                        <p class="text-muted mt-2">
+                            No students are currently pending for enrollment.
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+}

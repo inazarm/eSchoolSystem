@@ -1,0 +1,186 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.GrandReportVM
+
+@{
+    ViewData["Title"] = "Reports";
+}
+<div id="pdfLoader"
+     style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(255,255,255,.75); align-items:center; justify-content:center;">
+    <div class="bg-white rounded shadow p-4 text-center" style="min-width:280px;">
+        <div class="spinner-border text-primary mb-3"></div>
+        <div>Generating PDF, please wait...</div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div>
+            <h5 class="mb-0">
+                <i class="fa fa-table"></i> Grand Result Report
+            </h5>
+            <small>Academic Year and Exam/Test are mandatory. Class is optional.</small>
+        </div>
+        @if (Model.AcademicYearId.HasValue && Model.ExamId.HasValue && Model.Students.Any())
+        {
+            
+            <a href="@Url.Action("DownloadGrandReportPdf", "Report", new { area = "Admin", examId = Model.ExamId, classId = Model.ClassId })"
+               id="btnDownloadGrandPdf"
+               class="btn btn-light btn-sm">
+                <i class="fa fa-file-pdf-o"></i> Download PDF
+            </a>
+        }
+    </div>
+    <div class="card-body">
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                <i class="fa fa-exclamation-circle"></i> @TempData["Error"]
+            </div>
+        }
+
+        <form asp-area="Admin" asp-controller="Report" asp-action="Index" method="get" class="border rounded p-3 bg-light mb-3">
+            <div class="row">
+
+                <div class="col-md-5 mb-2">
+                    <label class="fw-bold">Exam / Test <span class="text-danger">*</span></label>
+                    <select asp-for="ExamId"
+                            asp-items="Model.Exams"
+                            name="examId"
+                            class="form-control form-control-sm">
+                        <option value="">-- Select Exam --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-5 mb-2">
+                    <label class="fw-bold">Class <small class="text-muted">(Optional)</small></label>
+                    <select asp-for="ClassId"
+                            asp-items="Model.Classes"
+                            name="classId"
+                            class="form-control form-control-sm">
+                        <option value="">-- All Classes --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fa fa-search"></i> Show
+                    </button>
+                </div>
+
+            </div>
+        </form>
+        @if (Model.AcademicYearId.HasValue && Model.ExamId.HasValue)
+        {
+            if (Model.Students.Any())
+            {
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>@Model.AcademicYearName</strong>
+                        <span class="text-muted mx-1">|</span>
+                        <strong>@Model.ClassName</strong>
+                        <span class="text-muted mx-1">|</span>
+                        <span class="badge bg-primary">@Model.Students.Count Students</span>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-sm align-middle">
+                        <thead class="table-success text-center">
+                            <tr>
+                                <th>Roll No</th>
+                                <th class="text-start">Name</th>
+                                <th>Obt Marks</th>
+                                <th>%</th>
+                                <th>Rank</th>
+
+                                @foreach (var subject in Model.Subjects)
+                                {
+                                    <th>@subject.CourseName</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.Students)
+                            {
+                                <tr>
+                                    <td class="text-center">@item.RollNo</td>
+                                    <td>@item.StudentName?.ToUpper()</td>
+                                    <td class="text-center">@FormatNumber(item.ObtainedMarks)</td>
+                                    <td class="text-center">@FormatNumber(item.Percentage)</td>
+                                    <td class="text-center">@item.DisplayRank</td>
+
+                                    @foreach (var subject in Model.Subjects)
+                                    {
+                                        var hasMark = item.SubjectMarks.ContainsKey(subject.CourseId)
+                                                      && item.SubjectMarks[subject.CourseId].HasValue;
+
+                                        <td class="text-center">
+                                            @(hasMark ? FormatNumber(item.SubjectMarks[subject.CourseId].Value) : "")
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning mb-0">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    No result data found for selected Academic Year, Exam/Test and Class.
+                </div>
+            }
+        }
+
+    </div>
+</div>
+@functions {
+    private string FormatNumber(decimal? value)
+    {
+        if (!value.HasValue)
+            return "";
+
+        return value.Value % 1m == 0m
+            ? value.Value.ToString("0")
+            : value.Value.ToString("0.0");
+    }
+
+    private string FormatNumber(decimal value)
+    {
+        return value % 1m == 0m
+            ? value.ToString("0")
+            : value.ToString("0.0");
+    }
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(document).on('click', '#btnDownloadGrandPdf', function (e) {
+                e.preventDefault();
+
+                const token = Date.now().toString() + Math.random().toString(36).substring(2);
+                let url = $(this).attr('href');
+
+                url += (url.indexOf('?') > -1 ? '&' : '?') + 'downloadToken=' + token;
+
+                $('#pdfLoader').css('display', 'flex');
+                window.location.href = url;
+
+                const checker = setInterval(function () {
+                    if (document.cookie.indexOf('grandDownloadReady=' + token) !== -1) {
+                        $('#pdfLoader').hide();
+                        clearInterval(checker);
+                        document.cookie = 'grandDownloadReady=; Max-Age=0; path=/;';
+                    }
+                }, 500);
+
+                setTimeout(function () {
+                    $('#pdfLoader').hide();
+                    clearInterval(checker);
+                }, 60000);
+            });
+        });
+    </script>
+}

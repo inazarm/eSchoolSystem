@@ -1,0 +1,248 @@
+@model eSchoolSystem.Areas.Admin.Models.StudentResultEntryViewModel
+@{
+    ViewData["Title"] = "Student Result Entry";
+}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div>
+            <h5 class="card-title text-white fw-semibold font-weight-bold"><i class="fa fa-edit"></i> Student Result Entry</h5>
+            <div class="sms-card-subtitle">Select academic year, class, exam and student to enter subject-wise marks</div>
+        </div>
+        <a asp-action="Index" class="btn btn-light btn-sm sms-action-btn mt-2 mt-md-0">
+            <i class="fa fa-arrow-left"></i> Back
+        </a>
+    </div>
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Result" asp-action="Create" method="post" id="resultForm">
+            @Html.AntiForgeryToken()
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success"><i class="fa fa-check-circle"></i> @TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> @TempData["Error"]</div>
+            }
+
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <label class="sms-label">Academic Session</label>
+                    <select asp-for="AcademicYearId" id="AcademicYearId" class="form-control form-control-sm" asp-items="Model.AcademicYear">
+                        <option value="">-- Select Year --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label class="sms-label">Class / Grade</label>
+                    <select asp-for="ClassId" id="ClassId" class="form-control form-control-sm" asp-items="Model.Classes">
+                        <option value="">-- Select Class --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label class="sms-label">Exam / Assessment</label>
+                    <select asp-for="ExamId" id="ExamId" class="form-control form-control-sm" asp-items="Model.Exams">
+                        <option value="">-- Select Exam --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label class="sms-label">Student Name</label>
+                    <select asp-for="StudentId" id="StudentId" class="form-control form-control-sm" asp-items="Model.Students">
+                        <option value="">-- Select Student --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="studentInfo" class="alert alert-success d-none text-white fw-semibold"></div>
+            <div id="subjectContainer"></div>
+        </form>
+    </div>
+    <div class="card-footer">
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const academicYear = $('#AcademicYearId');
+            const classDropdown = $('#ClassId');
+            const examDropdown = $('#ExamId');
+            const studentDropdown = $('#StudentId');
+            const subjectContainer = $('#subjectContainer');
+            const studentInfo = $('#studentInfo');
+
+            function refreshPicker(el) {
+                if ($.fn.selectpicker) {
+                    el.selectpicker('refresh');
+                }
+            }
+
+            function resetSubjects() {
+                subjectContainer.empty();
+                studentInfo.addClass('d-none').text('');
+            }
+
+            function loadExamsAndStudents() {
+                const academicYearId = academicYear.val();
+                const classId = classDropdown.val();
+
+                resetSubjects();
+                examDropdown.empty().append('<option value="">-- Select Exam --</option>');
+                studentDropdown.empty().append('<option value="">-- Select Student --</option>');
+                refreshPicker(examDropdown);
+                refreshPicker(studentDropdown);
+
+                if (!academicYearId || !classId) {
+                    return;
+                }
+
+                $.get('/Admin/Result/GetExamsByClass', { classId: classId, academicYearId: academicYearId }, function (data) {
+                    examDropdown.empty();
+                    if (!data || data.length === 0) {
+                        examDropdown.append('<option value="">No exam scheduled</option>');
+                        Swal.fire({ icon: 'warning', title: 'No Exam Scheduled', text: 'No exam is scheduled for this class and academic year.' });
+                    } else {
+                        examDropdown.append('<option value="">-- Select Exam --</option>');
+                        $.each(data, function (i, exam) {
+                            examDropdown.append('<option value="' + exam.examId + '">' + exam.examName + '</option>');
+                        });
+                    }
+                    refreshPicker(examDropdown);
+                });
+
+                $.get('/Admin/Result/GetStudentsByClass', { classId: classId, academicYearId: academicYearId }, function (data) {
+                    studentDropdown.empty();
+                    if (!data || data.length === 0) {
+                        studentDropdown.append('<option value="">No students found</option>');
+                    } else {
+                        studentDropdown.append('<option value="">-- Select Student --</option>');
+                        $.each(data, function (i, student) {
+                            const text = (student.rollNo && student.rollNo > 0 ? student.rollNo + ' - ' : '') + student.studentName;
+                            studentDropdown.append('<option value="' + student.studentId + '">' + text + '</option>');
+                        });
+                    }
+                    refreshPicker(studentDropdown);
+                });
+            }
+
+            function loadSubjects() {
+                const academicYearId = academicYear.val();
+                const classId = classDropdown.val();
+                const studentId = studentDropdown.val();
+                const examId = examDropdown.val();
+
+                resetSubjects();
+                if (!academicYearId || !classId || !studentId || !examId) {
+                    return;
+                }
+
+                subjectContainer.html('<div class="text-center text-muted py-4"><div class="spinner-border text-primary mb-2"></div><br/>Loading subjects...</div>');
+
+                $.get('/Admin/Result/LoadSubjects', {
+                    academicYearId: academicYearId,
+                    classId: classId,
+                    studentId: studentId,
+                    examId: examId
+                }, function (data) {
+                    subjectContainer.html(data);
+                    const selectedStudent = studentDropdown.find('option:selected').text();
+                    studentInfo.removeClass('d-none').html('<i class="fa fa-user"></i> Entering result for <strong>' + selectedStudent + '</strong>');
+                });
+            }
+
+            academicYear.on('change', loadExamsAndStudents);
+            classDropdown.on('change', loadExamsAndStudents);
+            examDropdown.on('change', loadSubjects);
+            studentDropdown.on('change', loadSubjects);
+
+            $(document).on('keypress', '.marksInput', function (e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    const inputs = $('.marksInput');
+                    const index = inputs.index(this);
+                    if (index + 1 < inputs.length) {
+                        inputs.eq(index + 1).focus();
+                    }
+                }
+            });
+
+            $(document).on('submit', '#resultForm', function (e) {
+                e.preventDefault();
+                const form = this;
+
+                if ($('.marksInput').length === 0) {
+                    Swal.fire({ icon: 'warning', title: 'No Subjects Loaded', text: 'Please select academic year, class, exam and student first.' });
+                    return;
+                }
+
+                Swal.fire({
+                    icon: 'question',
+                    title: 'Confirm Submission',
+                    text: 'Do you want to save this student result?',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, Save',
+                    cancelButtonText: 'Cancel'
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        Swal.fire({ title: 'Saving Result...', allowOutsideClick: false, didOpen: function () { Swal.showLoading(); } });
+                        $(form).off('submit');
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+        function calculateRow(element) {
+            const row = element.closest('tr');
+            const total = parseFloat(row.querySelector('.totalMarks').value) || 0;
+            const obtained = parseFloat(element.value);
+            const percentageInput = row.querySelector('.percentage');
+            const gradeInput = row.querySelector('.grade');
+
+            if (isNaN(obtained)) {
+                percentageInput.value = '';
+                gradeInput.value = '';
+                row.style.backgroundColor = '';
+                return;
+            }
+
+            if (obtained < 0 || obtained > total) {
+                Swal.fire({ icon: 'error', title: 'Invalid Marks', text: 'Obtained marks cannot be greater than total marks.' });
+                element.value = '';
+                percentageInput.value = '';
+                gradeInput.value = '';
+                row.style.backgroundColor = '';
+                return;
+            }
+
+            const percentage = total > 0 ? (obtained / total) * 100 : 0;
+            percentageInput.value = percentage.toFixed(2);
+            gradeInput.value = calculateGrade(percentage);
+            row.style.backgroundColor = percentage < 50 ? '#fff1f2' : '';
+        }
+
+        function calculateGrade(percentage) {
+            if (percentage >= 80) return 'A';
+            if (percentage >= 70) return 'B';
+            if (percentage >= 60) return 'C';
+            if (percentage >= 50) return 'D';
+            return 'F';
+        }
+
+        function handleAbsent(checkbox) {
+            const row = checkbox.closest('tr');
+            const marksInput = row.querySelector('.marksInput');
+            if (checkbox.checked) {
+                marksInput.value = 0;
+                marksInput.readOnly = true;
+                calculateRow(marksInput);
+            } else {
+                marksInput.readOnly = false;
+                marksInput.value = '';
+                calculateRow(marksInput);
+            }
+        }
+    </script>
+}

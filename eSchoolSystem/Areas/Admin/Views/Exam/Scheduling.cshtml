@@ -1,0 +1,115 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.ScheduleExamViewModel
+@{
+    ViewData["Title"] = "Schedule Exam";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .section-heading {
+        border-left: 4px solid #0d6efd;
+        padding: 8px 12px;
+        background-color: #f8f9fa;
+        font-weight: 600;
+        border-radius: 4px;
+    }
+</style>
+
+<form asp-action="Scheduling" method="post">
+    <div class="card">
+        <div class="card-header text-white bg-primary d-flex justify-content-between">
+            <span class="text-uppercase font-weight-bold">
+                Schedule New Examination <i class="fa fa-file-text"></i>
+            </span>
+            <a asp-action="Index" class="btn btn-light btn-sm">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <!-- ================= EXAM DETAILS ================= -->
+            <h6 class="section-heading">
+                <i class="fa fa-info-circle me-2 text-primary"></i>
+                Examination Details
+            </h6>
+
+            <div class="row">
+
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <label>Select Exam</label>
+                        <select asp-for="ExamId" asp-items="Model.Exams"
+                                class="form-control form-control-sm">
+                            <option value="">--- Select Exam ---</option>
+                        </select>
+                        <span asp-validation-for="ExamId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select asp-for="ClassId" asp-items="Model.Classes" class="form-control form-control-sm">
+                            <option value="">--- Select Class ---</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <label>Select Academic Year</label>
+                        <select asp-for="AcademicYearId" asp-items="Model.AcademicYears" class="form-control form-control-sm">
+                            <option value="">--- Select Academic Year ---</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" asp-for="ExamStartDate" class="form-control form-control-sm" />
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" asp-for="ExamEndDate" class="form-control form-control-sm" />
+                    </div>
+                </div>
+                @*   <div class="col-md-4">
+                    <div class="form-check form-switch mt-3">
+                        <input asp-for="IsPublished"
+                               class="form-check-input"
+                               type="checkbox"
+                               id="IsPublished" />
+
+                        <label asp-for="IsPublished" class="form-check-label">
+                            Close Exam
+                        </label>
+                    </div>
+                </div> *@
+            </div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        Create <span class="btn-icon-right"><i class="fa fa-plus-square"></i></span>
+                    </button>
+                    <button type="reset" class="btn btn-dark btn-sm">
+                        Clear <span class="btn-icon-right"><i class="fa fa-arrow-rotate-back"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@section Scripts {
+    <script>
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

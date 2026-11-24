@@ -1,0 +1,247 @@
+@model eSchoolSystem.Areas.Admin.Models.GrandReportVM
+@{
+    ViewData["Title"] = "Grand Result Report";
+}
+<link rel="stylesheet" href="~/css/result-module.css" asp-append-version="true" />
+
+<div id="pdfLoader" class="sms-loader-overlay">
+    <div class="sms-loader-card">
+        <div class="spinner-border text-primary mb-2" role="status"></div>
+        <div>Generating PDF, please wait...</div>
+    </div>
+</div>
+
+<div class="sms-page-shell">
+    <div class="sms-card">
+        <div class="sms-card-header d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h5 class="sms-card-title"><i class="fa fa-table"></i> Grand Result Report</h5>
+                <div class="sms-card-subtitle">Academic Year and Exam/Test are mandatory. Class is optional.</div>
+            </div>
+
+            @if (Model.ExamId.HasValue && Model.AcademicYearId.HasValue && Model.Students.Any())
+            {
+                <a href="@Url.Action("DownloadGrandReportPdf", "Result", new { area = "Admin", academicYearId = Model.AcademicYearId, examId = Model.ExamId, classId = Model.ClassId })"
+                   id="btnDownloadGrandPdf"
+                   class="btn btn-light btn-sm sms-action-btn mt-2 mt-md-0">
+                    <i class="fa fa-file-pdf-o"></i> Download PDF
+                </a>
+            }
+        </div>
+
+        <div class="card-body">
+            <form asp-area="Admin" asp-controller="Result" asp-action="GrandReport" method="get" class="sms-filter-box no-print">
+            </form>
+            <form asp-action="GrandReport" method="get" class="filter-box no-print">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <label class="font-weight-bold">Academic Year <span class="text-danger">*</span></label>
+                        <select name="academicYearId" id="AcademicYearId" class="form-control">
+                            <option value="">-- Select Year --</option>
+                            @foreach (var year in Model.AcademicYears)
+                            {
+                                <option value="@year.Value" selected="@(Model.AcademicYearId?.ToString() == year.Value ? "selected" : null)">
+                                    @year.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-2">
+                        <label class="font-weight-bold">Exam / Test <span class="text-danger">*</span></label>
+                        <select name="examId" id="ExamId" class="form-control">
+                            <option value="">-- Select Exam --</option>
+                            @foreach (var exam in Model.Exams)
+                            {
+                                <option value="@exam.Value" selected="@(Model.ExamId?.ToString() == exam.Value ? "selected" : null)">
+                                    @exam.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mb-2">
+                        <label class="font-weight-bold">Class <small class="text-muted">(Optional)</small></label>
+                        <select name="classId" id="ClassId" class="form-control">
+                            <option value="">-- All Classes --</option>
+                            @foreach (var cls in Model.Classes)
+                            {
+                                <option value="@cls.Value" selected="@(Model.ClassId?.ToString() == cls.Value ? "selected" : null)">
+                                    @cls.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 mb-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa fa-search"></i> Show
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            @if (Model.ExamId.HasValue && Model.AcademicYearId.HasValue)
+            {
+                if (Model.Students.Any())
+                {
+                    <div class="mb-3 d-flex flex-wrap justify-content-between align-items-center no-print">
+                        <div>
+                            <strong>@Model.AcademicYearName</strong>
+                            <span class="text-muted mx-1">|</span>
+                            <strong>@Model.ClassName</strong>
+                            <span class="text-muted mx-1">|</span>
+                            <span class="badge bg-primary">@Model.Students.Count Students</span>
+                        </div>
+                    </div>
+
+                    <div class="grand-report-paper">
+                        <div class="grand-report-heading">
+                            @((Model.ReportTitle ?? "GRAND RESULT").ToUpper())
+                        </div>
+
+                        <table class="grand-test-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th class="name-col">Name</th>
+                                    <th>Obt Marks</th>
+                                    <th>%</th>
+                                    <th>Rank</th>
+                                    @foreach (var subject in Model.Subjects)
+                                    {
+                                        <th>@subject.CourseName</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Students)
+                                {
+                                    <tr class="@(item.Rank <= 3 ? "top-rank-row" : "")">
+                                        <td>@item.RollNo</td>
+                                        <td class="name-col">@item.StudentName?.ToUpper()</td>
+                                        <td>@FormatNumber(item.ObtainedMarks)</td>
+                                        <td>@FormatNumber(item.Percentage)</td>
+                                        <td>@item.DisplayRank</td>
+                                        @foreach (var subject in Model.Subjects)
+                                        {
+                                            var hasMark = item.SubjectMarks.ContainsKey(subject.CourseId) && item.SubjectMarks[subject.CourseId].HasValue;
+                                            <td>@(hasMark ? FormatNumber(item.SubjectMarks[subject.CourseId].Value) : "")</td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning mb-0">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        No result data found for selected academic year and exam/test.
+                    </div>
+                }
+            }
+ 
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger mb-3">
+                    <i class="fa fa-exclamation-circle"></i>
+                    @TempData["Error"]
+                </div>
+            }
+
+            @if (Model.ExamId.HasValue && Model.AcademicYearId.HasValue && !Model.Students.Any())
+            {
+                <div class="alert alert-warning mb-3">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    No result data found for selected Academic Year, Exam/Test and Class.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string FormatNumber(decimal? value)
+    {
+        if (!value.HasValue)
+        {
+            return "";
+        }
+
+        var number = value.Value;
+
+        return number % 1m == 0m
+            ? number.ToString("0")
+            : number.ToString("0.0");
+    }
+
+    private string FormatNumber(decimal value)
+    {
+        return value % 1m == 0m
+            ? value.ToString("0")
+            : value.ToString("0.0");
+    }
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const academicYear = $('#AcademicYearId');
+            const classDropdown = $('#ClassId');
+            const examDropdown = $('#ExamId');
+
+            function loadExams() {
+                const academicYearId = academicYear.val();
+                const classId = classDropdown.val();
+
+                examDropdown.empty().append('<option value="">-- Select Exam --</option>');
+
+                if (!academicYearId) {
+                    return;
+                }
+
+                $.get('/Admin/Result/GetExamsByYear', { academicYearId: academicYearId, classId: classId }, function (data) {
+                    if (!data || data.length === 0) {
+                        examDropdown.empty().append('<option value="">No exam found</option>');
+                        return;
+                    }
+
+                    examDropdown.empty().append('<option value="">-- Select Exam --</option>');
+                    $.each(data, function (i, exam) {
+                        examDropdown.append('<option value="' + exam.examId + '">' + exam.examName + '</option>');
+                    });
+                });
+            }
+
+            academicYear.on('change', loadExams);
+            classDropdown.on('change', loadExams);
+
+            $(document).on('click', '#btnDownloadGrandPdf', function (e) {
+                e.preventDefault();
+
+                const token = Date.now().toString() + Math.random().toString(36).substring(2);
+                let url = $(this).attr('href');
+                url += (url.indexOf('?') > -1 ? '&' : '?') + 'downloadToken=' + token;
+
+                $('#pdfLoader').css('display', 'flex');
+                window.location.href = url;
+
+                const checker = setInterval(function () {
+                    if (document.cookie.indexOf('grandDownloadReady=' + token) !== -1) {
+                        $('#pdfLoader').hide();
+                        clearInterval(checker);
+                        document.cookie = 'grandDownloadReady=; Max-Age=0; path=/;';
+                    }
+                }, 500);
+
+                setTimeout(function () {
+                    $('#pdfLoader').hide();
+                    clearInterval(checker);
+                }, 60000);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,178 @@
+﻿@{
+    ViewData["Title"] = "Mark Attendance";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header text-white bg-primary">
+        <span class="text-uppercase font-weight-bold">
+            <i class="fa fa-user-clock"></i> Mark Class wise Attendance
+        </span>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-md-4">
+                <label>Class</label>
+                <select id="classId" class="form-control form-control-sm">
+                    <option value="">-- Select Class --</option>
+                    @foreach (var c in ViewBag.Classes)
+                    {
+                        <option value="@c.ClassId">@c.ClassName</option>
+                    }
+                </select>
+            </div>
+
+            @*  <div class="col-md-3">
+                <label>Section</label>
+                <select id="sectionId" class="form-control form-control-sm">
+                    <option value="">-- Select Section --</option>
+                </select>
+            </div> *@
+
+
+            @*  <div class="col-md-3">
+                <label>Subject</label>
+                <select id="subjectId" name="subjectId" class="form-control form-control-sm">
+                    <option value="">-- Select Subject --</option>
+                </select>
+            </div> *@
+            <div class="col-md-4">
+                <label>Date</label>
+                <input type="date"
+                       id="attendanceDate"
+                       class="form-control form-control-sm"
+                       value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-md-4 mt-4">
+                <button id="btnLoad" class="btn btn-outline-secondary btn-block btn-sm">
+                    Load Students
+                </button>
+            </div>
+        </div>
+        <hr />
+        <div id="attendanceSection" style="display:none;">
+            <div class="d-flex justify-content-end mb-2">
+                <button id="btnAllPresent" class="btn btn-sm btn-outline-secondary">
+                    Mark All Present
+                </button>
+            </div>
+            <table class="table table-bordered table-hover table-sm">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>#</th>
+                        <th>Student No.</th>
+                        <th>Student Name</th>
+                        <th>Attendance Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentBody"></tbody>
+            </table>
+
+            <div class="d-flex justify-content-end">
+                <button id="btnSave" class="btn btn-secondary">
+                    Save Attendance
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let students = [];
+        $(document).ready(function () {
+            $("#btnLoad").click(function () {
+                $("#attendanceSection").stop(true, true).slideUp();
+                let classId = $("#classId").val();
+                if (!classId) {
+                    Swal.fire("Warning", "Please select class", "warning");
+                    return;
+                }
+                $.get("/Admin/Attendance/GetStudents",
+                    {classId: $("#classId").val()},
+                    function (data) {
+                        students = data;
+                        if (!students || students.length === 0) {
+                            //$("#attendanceSection").hide();
+                            //$("#attendanceSection").slideUp(); //
+                            Swal.fire("Info", "No students found", "info");
+                            return;
+                        }
+                        renderTable();
+                               $("#attendanceSection").stop(true, true).slideDown();// 👈 smooth UX
+                    }
+                );
+            });
+
+            $("#btnAllPresent").click(function () {
+                $(".status-dd").val("1");
+            });
+             $("#btnSave").click(function () {
+                let studentsData = [];
+                $(".status-dd").each(function () {
+                    studentsData.push({
+                        enrollmentId:parseInt($(this).data("id")),
+                        sectionId:parseInt($(this).data("sectionid")),
+                        attendanceStatusId: parseInt($(this).val())
+                    });
+                });
+
+                let model = {
+                    classId: parseInt($("#classId").val()),
+                    attendanceDate: $("#attendanceDate").val(),
+                    students: studentsData
+                };
+                debugger
+                $.ajax({
+                    url: "/Admin/Attendance/Create",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(model),
+                    success: function () {
+                        Swal.fire("Success", "Attendance Posted successfully", "success");
+                        $("#attendanceSection").stop(true, true).slideUp();
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 409) {
+                            Swal.fire(
+                                "Already Marked",
+                                xhr.responseJSON?.message || "Attendance already exists",
+                                "warning"
+                            );
+                        } else {
+                            Swal.fire("Error", "Failed to save attendance", "error");
+                        }
+                    }
+                });
+            });
+
+        });
+
+        function renderTable() {
+            let rows = "";
+            students.forEach((s, i) => {
+                rows += `
+                <tr data-enrollmentid="${s.enrollmentId}"
+                    data-sectionid="${s.sectionId}">
+                    <td>${i + 1}</td>
+                    <td>${s.studentNo}</td>
+                    <td>${s.fullName}</td>
+                    <td>
+                        <select class="form-control form-control-sm status-dd"
+                            data-id="${s.enrollmentId}"
+                            data-sectionid="${s.sectionId}">
+                            <option value="">- Select -</option>
+                            <option value="1">Present</option>
+                            <option value="2">Absent</option>
+                            <option value="3">Leave</option>
+                        </select>
+                    </td>
+                </tr>`;
+            });
+
+            $("#studentBody").html(rows);
+        }
+    </script>
+}

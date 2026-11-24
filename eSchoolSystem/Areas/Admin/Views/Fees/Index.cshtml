@@ -1,0 +1,62 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.PostVoucherModel>
+@{
+    ViewData["Title"] = "Fees";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header bg-primary">
+        <span class="card-title text-white">List of All Paid Vouchers</span>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            int sno = 1;
+            <div class="table table-responsive">
+                <table id="example3" class="display" style="min-width: 845px">
+                    <thead>
+                        <tr class="text-nowrap">
+                            <th>SNo</th>
+                            <th>GR No.</th>
+                            <th>Total Fee </th>
+                            <th>Due Date</th>
+                            <th>After Due Date</th>
+                            <th>Paid Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status </th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="text-nowrap">
+                                <td class="strong">@sno</td>
+                                <td>@item.GRNo</td>
+                                <td>@item.TotalFee</td>
+                                <td>@item.DueDate.ToString("dd/MM/yyyy")</td>
+                                <td>@item.GrandTotal</td>
+                                <td>@item.PaymentReceived</td>
+                                <td>@(item.PaymentDate == null ? item.PaymentDate : Convert.ToDateTime(item.PaymentDate).ToShortDateString())</td>
+                                <td><span class="badge badge-success">@(item.Status ? "Paid" : "Unpaid")</span></td>
+                                <td>
+                                    @* <a class="btn btn-outline-dark btn-sm" asp-action="Details" asp-route-id="@item.tVoucherId">
+                                                <b>View</b><span class="btn-icon-right"><i class="fa fa-eye"></i></span>
+                                            </a>*@
+                                    <a asp-action="Details" asp-route-id="@item.tVoucherId" class="btn btn-sm btn-outline-dark" title="View Details"><i class="la la-eye"></i></a>
+                                    @* <a asp-action="PrintVoucher" asp-route-id="@item.iVoucherId" target="_blank" class="btn btn-sm btn-outline-success" title="Print Voucher"><i class="la la-print"></i></a>*@
+                                </td>
+                            </tr>
+                            sno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-alt solid fade show">
+                <strong>Information </strong> There is no record available.
+            </div>
+        }
+    </div>
+</div>

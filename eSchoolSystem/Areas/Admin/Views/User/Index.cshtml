@@ -1,0 +1,94 @@
+﻿@model IEnumerable<eSchoolSystem.Areas.Admin.Models.UserModel>
+@using eSchoolSystem.CustomValidation
+
+@{
+    ViewData["Title"] = "Users";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header text-white bg-primary">
+        <span class="text-uppercase font-weight-bold text-white">User List <i class="fa fa-users-cog"></i></span>
+        <a asp-action="Create" class="btn btn-light btn-sm">
+            <i class="fa fa-plus-square"></i> Add User
+        </a>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table table-responsive">
+                <table id="example3" class="display" style="min-width: 845px">
+                    <thead class="bg-primary">
+                        <tr class="text-nowrap">
+                            <th>SNo.</th>
+                            <th>Full Name</th>
+                            <th>User Name</th>
+                            <th>User Role</th>
+                            <th>User Email</th>
+                            <th>Contact Number</th>
+                            <th>Password</th>
+                            <th>Status</th>
+                            <th>Action</th>                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int i = 1;
+                            foreach (var item in Model)
+                            {
+
+                                <tr>
+                                    <td>@i</td>
+                                    <td class="d-none">
+                                        @Html.DisplayFor(modelItem => item.tRoleId)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.FullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UserName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.RoleName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Email)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ContactNo)
+                                    </td>
+                                    <td class="password-cell">
+                                        <span class="password-mask">*******</span>
+                                    </td>
+                                    @{
+                                        var activeStatus = BooleanExtensions.ToYesNoString(item.isActive);
+                                        <td>@activeStatus</td>
+                                    }
+  
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.iUserId"><i class="fa fa-user-edit"></i></a>
+                                        @* <a asp-action="Details" asp-route-id="@item.iUserId">Details</a> |*@
+                                        <a asp-action="Delete" asp-route-id="@item.iUserId"><i class="fa fa-trash-alt"></i></a>
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-alt solid fade show">
+                <strong>Information </strong> There is no record available.
+            </div>
+        }
+    </div>
+</div>
+@section scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

@@ -1,0 +1,92 @@
+﻿@model IEnumerable<eSchoolSystem.Data.FeeVoucher>
+@{
+    ViewData["Title"] = "Finance";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header bg-primary d-flex justify-content-between align-items-center">
+        <span class="text-uppercase text-white"><strong>Finance</strong></span>
+        <a asp-action="Create" class="btn btn-light btn-sm">
+            <i class="fa fa-plus-square"></i> Create Voucher
+        </a>
+    </div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            int sno = 1;
+            <div class="table table-responsive">
+                <table id="example3" class="display" style="min-width: 845px">
+                    <thead>
+                        <tr>
+                            <th>SNo</th>
+                            <th>GR Number</th>
+                            <th>Student Name</th>
+                            <th>Total Fee </th>
+                            <th>Due Date</th>
+                            <th>After Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="strong">@sno</td>
+                                <td>@item.GRNo</td>
+                                <td>@item.StudentName</td>
+                                <td>@item.Total</td>
+                                <td>@item.DueDate.ToShortDateString()</td>
+                                <td>@(item.Total + item.LateFee)</td>
+                                <td>
+                                    @if (item.IsPaid)
+                                    {
+                                        <span class="badge badge-success">Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning">Unpaid</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@item.VoucherId" class="btn btn-sm btn-outline-primary" title="View Details"><i class="la la-eye"></i></a>
+                                    @if (!item.IsPaid)
+                                    {
+                                        <button type="button" onclick="showPaymentModal(@item.VoucherId)" class="btn btn-sm btn-outline-success" title="Pay Voucher">
+                                            <i class="fa fa-money-bill-wave"></i> Pay
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                            sno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-alt solid fade show">
+                <strong>Information </strong> There is no record available.
+            </div>
+        }
+        <div class="modal fade" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showPaymentModal(id) {
+        $.get("@Url.Action("Create", "PostVoucher", new { area = "Admin" })", { id: id })
+            .done(function (html) {
+                $('#paymentModal .modal-content').html(html);
+                $('#paymentModal').modal('show');
+            })
+            .fail(function () {
+                window.alert('Unable to load the payment form. Please try again.');
+            });
+    }
+</script>

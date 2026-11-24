@@ -1,0 +1,136 @@
+@model IEnumerable<eSchoolSystem.Areas.Admin.Models.StudentResultSummaryVM>
+@using System.Linq
+@{
+    ViewData["Title"] = "Results";
+    var list = Model?.ToList() ?? new List<eSchoolSystem.Areas.Admin.Models.StudentResultSummaryVM>();
+    var totalStudents = list.Count;
+    var passed = list.Count(x => x.Percentage >= 40m);
+    var failed = totalStudents - passed;
+    var avg = totalStudents > 0 ? list.Average(x => x.Percentage) : 0m;
+}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div>
+            <h5 class="sms-card-title text-white"><i class="fa fa-list"></i> Examination Results</h5>
+            <div class="sms-card-subtitle">Student result summaries, result cards and grand report</div>
+        </div>
+        <div class="mt-2 mt-md-0">
+            <a asp-area="Admin" asp-controller="Report" asp-action="Index" class="btn btn-light btn-sm sms-action-btn">
+                <i class="fa fa-table"></i> Grand Report
+            </a>
+            <a asp-action="Create" class="btn btn-light btn-sm sms-action-btn">
+                <i class="fa fa-plus"></i> New Result
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success"><i class="fa fa-check-circle"></i> @TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> @TempData["Error"]</div>
+        }
+        <div class="row g-2 mb-3">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-primary text-white border-0">
+                    <div class="card-body p-2">
+                        <i class="fa fa-users float-end fa-lg"></i>
+                        <small>Total Students</small>
+                        <h5 class="mb-0 fw-bold">@totalStudents</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-success text-white border-0">
+                    <div class="card-body p-2">
+                        <i class="fa fa-check-circle float-end fa-lg"></i>
+                        <small>Passed</small>
+                        <h5 class="mb-0 fw-bold">@passed</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-danger text-white border-0">
+                    <div class="card-body p-2">
+                        <i class="fa fa-times-circle float-end fa-lg"></i>
+                        <small>Failed</small>
+                        <h5 class="mb-0 fw-bold">@failed</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-warning text-dark border-0">
+                    <div class="card-body p-2">
+                        <i class="fa fa-chart-line float-end fa-lg"></i>
+                        <small>Average</small>
+                        <h5 class="mb-0 fw-bold">@avg.ToString("0.00")%</h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="table-responsive">
+            <table id="example3" class="table table-bordered table-hover sms-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th class="text-center">Total Marks</th>
+                        <th class="text-center">Obtained</th>
+                        <th class="text-center">Percentage</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Grade</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (list.Any())
+                    {
+                        foreach (var item in list)
+                        {
+                            var passClass = item.Percentage >= 40m ? "bg-success" : "bg-danger";
+                            var gradeClass = item.Grade == "A" ? "bg-success" : item.Grade == "B" ? "bg-primary" : item.Grade == "C" ? "bg-warning text-dark" : item.Grade == "D" ? "bg-danger" : "bg-secondary";
+                            <tr>
+                                <td><span class="sms-id-pill">#@item.StudentId</span></td>
+                                <td><strong>@item.StudentName</strong></td>
+                                <td class="text-center">@item.TotalMarks.ToString("0.##")</td>
+                                <td class="text-center font-weight-bold">@item.TotalObtained.ToString("0.##")</td>
+                                <td class="text-center"><span class="sms-soft-pill">@item.Percentage.ToString("0.00")%</span></td>
+                                <td class="text-center"><span class="badge @passClass rounded-pill px-3 py-2">@(item.Percentage >= 40m ? "Pass" : "Fail")</span></td>
+                                <td class="text-center"><span class="badge @gradeClass rounded-pill px-3 py-2">@item.Grade</span></td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("ResultCard", "Result", new { area = "Admin", studentId = item.StudentId })" class="btn btn-outline-success btn-sm sms-action-btn">
+                                        <i class="fa fa-file-alt"></i> Result Card
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8">
+                                <div class="sms-empty-state">
+                                    <i class="fa fa-folder-open"></i>
+                                    <h5>No result records found</h5>
+                                    <p>Create a new result to show student result summaries here.</p>
+                                    <a asp-action="Create" class="btn btn-primary btn-sm sms-action-btn"><i class="fa fa-plus"></i> New Result</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+    </div>
+</div>

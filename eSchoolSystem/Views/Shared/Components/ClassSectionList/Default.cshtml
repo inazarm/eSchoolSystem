@@ -1,0 +1,14 @@
+﻿@model IEnumerable<eSchoolSystem.Data.Section>
+
+<option value="">---Please Select Section---</option>
+@foreach (var item in Model)
+{
+    if (item.iSectionId == (int)ViewBag.SelectedValue)
+    {
+        <option value="@item.iSectionId" selected>[@item.SectionNo] @item.SectionDesc</option>
+    }
+    else
+    {
+        <option value="@item.iSectionId">[@item.SectionNo] @item.SectionDesc</option>
+    }
+}

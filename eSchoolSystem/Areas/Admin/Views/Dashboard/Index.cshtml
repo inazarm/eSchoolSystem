@@ -1,0 +1,254 @@
+﻿@model eSchoolSystem.Areas.Admin.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dashboard-page { padding-top: 4px; }
+    .dashboard-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .dashboard-header h3 { margin: 0 0 4px; font-weight: 700; }
+    .dashboard-header p { margin: 0; color: #7e8299; }
+    .dashboard-date {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #6c757d;
+        font-size: 13px;
+    }
+    .dashboard-kpi {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(50, 55, 90, 0.08);
+        height: calc(100% - 24px);
+        margin-bottom: 8px;
+        overflow: hidden;
+    }
+    .dashboard-kpi .card-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 145px;
+        padding: 24px;
+    }
+    .dashboard-kpi h4 {
+        color: #8a8fa3;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+    }
+    .dashboard-kpi h3 {
+        color: #252b4b;
+        font-size: 25px;
+        font-weight: 600;
+        margin: 0 0 7px;
+        line-height: 1.1;
+    }
+    .dashboard-kpi small { color: #9b9fb0; }
+    .dashboard-kpi-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 58px;
+        margin-left: 12px;
+        font-size: 22px;
+    }
+    .kpi-primary .dashboard-kpi-icon { background: #edf3ff; color: #5b73e8; }
+    .kpi-success .dashboard-kpi-icon { background: #eaf8f1; color: #28b78d; }
+    .kpi-warning .dashboard-kpi-icon { background: #fff4dd; color: #f3a83b; }
+    .kpi-danger .dashboard-kpi-icon { background: #fdecef; color: #e74c62; }
+    .kpi-info .dashboard-kpi-icon { background: #eaf7fb; color: #42a9c7; }
+    .kpi-purple .dashboard-kpi-icon { background: #f2edff; color: #8062d6; }
+    .dashboard-section-card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(50, 55, 90, 0.08);
+    }
+    .dashboard-section-card .card-header {
+        background: #fff;
+        border-bottom: 1px solid #edf0f5;
+        padding: 18px 20px;
+    }
+    .dashboard-section-card .card-header h5 { margin: 0; font-weight: 700; }
+    .dashboard-summary-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f1f3f7;
+    }
+    .dashboard-summary-row:last-child { border-bottom: 0; }
+    .dashboard-summary-label { color: #7e8299; }
+    .dashboard-summary-value { color: #252b4b; font-weight: 700; }
+    .dashboard-action {
+        display: block;
+        border: 1px solid #edf0f5;
+        border-radius: 9px;
+        color: #252b4b;
+        margin-bottom: 10px;
+        padding: 12px 14px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .dashboard-action:hover {
+        border-color: #dbe3fa;
+        background: #f8faff;
+        color: #5b73e8;
+        text-decoration: none;
+    }
+    .dashboard-action i { width: 24px; color: #5b73e8; }
+    @@media (max-width: 767px) {
+        .dashboard-header { align-items: flex-start; }
+        .dashboard-date { display: none; }
+        .dashboard-kpi .card-body { min-height: 125px; padding: 18px; }
+        .dashboard-kpi h2 { font-size: 27px; }
+    }
+</style>
+
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <h3>Dashboard</h3>
+            <p>School administration overview</p>
+        </div>
+        <div class="dashboard-date">
+            <i class="fa fa-calendar me-2"></i>&nbsp; @Model.CurrentMonth
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-primary">
+                <div class="card-body">
+                    <div>
+                        <h4>Active Students</h4>
+                        <h3>@Model.ActiveStudents.ToString("N0")</h3>
+                        <small>Enrolled and active</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-user-graduate"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-success">
+                <div class="card-body">
+                    <div>
+                        <h4>Active Teachers</h4>
+                        <h3>@Model.ActiveTeachers.ToString("N0")</h3>
+                        <small>Staff members</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-chalkboard-teacher"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-purple">
+                <div class="card-body">
+                    <div>
+                        <h4>Active Classes</h4>
+                        <h3>@Model.ActiveClasses.ToString("N0")</h3>
+                        <small>Available classes</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-school"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-warning">
+                <div class="card-body">
+                    <div>
+                        <h4>Admissions</h4>
+                        <h3>@Model.AdmissionsThisMonth.ToString("N0")</h3>
+                        <small>Approved this month</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-user-plus"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-info">
+                <div class="card-body">
+                    <div>
+                        <h4>Fees Collected</h4>
+                        <h3>Rs. @Model.FeesCollectedThisMonth.ToString("N2")</h3>
+                        <small>Received this month</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-coins"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+            <div class="card dashboard-kpi kpi-danger">
+                <div class="card-body">
+                    <div>
+                        <h4>Outstanding Fees</h4>
+                        <h3>Rs. @Model.OutstandingFees.ToString("N2")</h3>
+                        <small>Unpaid vouchers</small>
+                    </div>
+                    <span class="dashboard-kpi-icon"><i class="fa fa-file-invoice-dollar"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-12">
+            <div class="card dashboard-section-card">
+                <div class="card-header">
+                    <h5><i class="fa fa-chart-pie me-2"></i>&nbsp;Monthly Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="dashboard-summary-row">
+                        <span class="dashboard-summary-label">Reporting period</span>
+                        <span class="dashboard-summary-value">@Model.CurrentMonth</span>
+                    </div>
+                    <div class="dashboard-summary-row">
+                        <span class="dashboard-summary-label">Approved admissions</span>
+                        <span class="dashboard-summary-value">@Model.AdmissionsThisMonth.ToString("N0")</span>
+                    </div>
+                    <div class="dashboard-summary-row">
+                        <span class="dashboard-summary-label">Fees collected</span>
+                        <span class="dashboard-summary-value">Rs. @Model.FeesCollectedThisMonth.ToString("N2")</span>
+                    </div>
+                    <div class="dashboard-summary-row">
+                        <span class="dashboard-summary-label">Outstanding fees</span>
+                        <span class="dashboard-summary-value">Rs. @Model.OutstandingFees.ToString("N2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-lg-12">
+            <div class="card dashboard-section-card">
+                <div class="card-header">
+                    <h5><i class="fa fa-bolt me-2"></i>&nbsp;Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-area="Admin" asp-controller="Admission" asp-action="NewAdmission" class="dashboard-action">
+                        <i class="fa fa-user-plus"></i>&nbsp;New Admission
+                    </a>
+                    <a asp-area="Admin" asp-controller="Student" asp-action="Index" class="dashboard-action">
+                        <i class="fa fa-users"></i>&nbsp;Manage Students
+                    </a>
+                    <a asp-area="Admin" asp-controller="Voucher" asp-action="Index" class="dashboard-action">
+                        <i class="fa fa-file-invoice-dollar"></i>&nbsp;Finance
+                    </a>
+                    <a asp-area="Admin" asp-controller="Attendance" asp-action="Index" class="dashboard-action">
+                        <i class="fa fa-calendar-check"></i>&nbsp;Attendance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
