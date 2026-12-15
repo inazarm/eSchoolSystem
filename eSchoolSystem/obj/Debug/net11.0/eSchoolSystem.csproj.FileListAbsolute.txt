@@ -313,7 +313,6 @@ D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\rjsmcsht
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\scopedcss\scopedcss.cache
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\scopedcss\bundle\eSchoolSystem.styles.css
-D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\zykjsmfe5c-{0}-tchfgznwy8-tchfgznwy8.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\g7p7d86s2f-{0}-ouar5xmb75-ouar5xmb75.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\roboia65am-{0}-j5xtmkrt7s-j5xtmkrt7s.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\35qpaq9tfs-{0}-fnfeqjw7tq-fnfeqjw7tq.gz
@@ -4419,8 +4418,6 @@ D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compress
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\0he2kssbr3-{0}-fuwkiubrsj-fuwkiubrsj.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\voca0rhcnn-{0}-uhmk5snb2d-uhmk5snb2d.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\zi1r73rp0e-{0}-1q3ae0hty3-1q3ae0hty3.gz
-D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\w99nvvjf8g-{0}-v1vy2to33n-v1vy2to33n.gz
-D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\sjmli20un4-{0}-ysew0n4kjn-ysew0n4kjn.gz
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\staticwebassets.build.json
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\staticwebassets.build.json.cache
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\staticwebassets.development.json
@@ -4526,3 +4523,7 @@ C:\Users\inaza\AppData\Local\Temp\eSchoolSystem-roleaccess-check\eSchoolSystem.d
 C:\Users\inaza\AppData\Local\Temp\eSchoolSystem-roleaccess-check\eSchoolSystem.pdb
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\staticwebassets.upToDateCheck.txt
 D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\8fo30ixuzq-{0}-rdopfy1b05-rdopfy1b05.gz
+D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\eSchoolSystem.sourcelink.json
+D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\zykjsmfe5c-{0}-rjdcloqhyr-rjdcloqhyr.gz
+D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\w99nvvjf8g-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+D:\SourceCode\SMS\eSchoolSystem-working\eSchoolSystem\obj\Debug\net11.0\compressed\sjmli20un4-{0}-s4lgjzma9z-s4lgjzma9z.gz
